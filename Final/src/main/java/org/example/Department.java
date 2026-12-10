@@ -5,8 +5,9 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.Objects;
+
 @ToString
-@EqualsAndHashCode
 @Getter
 public class Department {
     private String deparmentId;
@@ -28,5 +29,12 @@ public class Department {
     public Department(String departmentName) {
         this.departmentName = isDepartmentNameValid(departmentName) ? departmentName : null;
         this.deparmentId = isDepartmentNameValid(departmentName) ? String.format("%02d",++nextId) : null;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Department that = (Department) o;
+        return Objects.equals(deparmentId, that.deparmentId) && Objects.equals(departmentName, that.departmentName);
     }
 }

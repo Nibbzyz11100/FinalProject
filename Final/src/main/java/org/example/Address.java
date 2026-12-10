@@ -10,7 +10,6 @@ import java.util.Locale;
 @Getter
 
 @ToString
-@EqualsAndHashCode
 public class Address {
     enum Province {NB, NS, PEI, NL, QC, ON, MB, SK, AB, BC};//YK, NWT, NU aren't provinces but territories
     @Setter
