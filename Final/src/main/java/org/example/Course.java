@@ -27,7 +27,7 @@ public class Course {
         this.department = department;
         this.assignments = new ArrayList<>();
         this.students = new ArrayList<>();
-        this.courseId = String.format("C-%s-%02d",department.getDeparmentId(), ++nextId);
+        this.courseId = String.format("C-%s-D%02d",department.getDeparmentId(), ++nextId);
     }
 
     boolean isAssignmentWeightValid() {
@@ -60,7 +60,7 @@ public class Course {
             double sum = 0;
             for (Assignment assignment: assignments) {
                 double weight = assignment.getWeight();
-                sum += (double) assignment.getScores().toArray()[i] * weight;
+                sum += (Integer.parseInt(assignment.getScores().toArray()[i].toString()) * weight);
             }
             avgs[i] = sum;
         }
@@ -69,33 +69,63 @@ public class Course {
     }
 
     void generateScores() {
-        Random randy2 = new Random();
         for (Assignment assignment: assignments) {
-            for (Integer score: assignment.getScores()) {
-                assignment.getScores().add(randy2.nextInt(0, 101));
+            for (Student student: students) {
+                assignment.generateRandomScores();
             }
         }
     }
 
-    void displayScores() {
-        int studentLen = students.size();
-        int assignmentLen = assignments.size();
-
-        System.out.printf("COURSE:%s(%s)", courseName,courseId);
-
-        for (Assignment assignment: assignments) {
-            System.out.printf("%10s",assignment.getAssignmentName());
+    int findLongestName() {
+        int studentNameLen = 0;
+        for (Student student: students) {
+            studentNameLen = Math.max(student.getStudentName().length(), studentNameLen);
         }
-        System.out.printf("%3s","Final Score");
+        return studentNameLen;
+    }
+
+    void displayScores() {
+        int longestName = findLongestName();
+
+        System.out.printf("COURSE:%s(%s)\n", courseName,courseId);
+        int titleIdxfinal = longestName + 5;
+        for (Assignment assignment: assignments) {
+                int titleIdx = longestName + 7;
+            for (int i = 0; i < assignments.indexOf(assignment); i++) {
+                titleIdx = assignments.get(i).getAssignmentName().length();
+                titleIdxfinal = assignments.get(i).getAssignmentName().length();
+            }
+            titleIdx += 5 ;
+
+
+
+            String alignAssignment = "%" + titleIdx + "s";
+
+            System.out.printf(alignAssignment,assignment.getAssignmentName());
+        }
+        String finalScoreAlign = "%" + (titleIdxfinal + 5) + "s\n";
+        System.out.printf(finalScoreAlign,"Final Score");
 
         for (Student student:students) {
             int studentIdx = students.indexOf(student);
-            System.out.printf("%05s",student.getStudentName());
+            System.out.printf("%s",student.getStudentName());
+            int scoreIdxFinal = longestName + 7 - student.getStudentName().length();
             for (Assignment assignment: assignments) {
-                System.out.printf("%10s",assignment.getScores().get(studentIdx));
+                int titleIdx = longestName + 7 - student.getStudentName().length();
+
+                for (int i = 0; i < assignments.indexOf(assignment); i++) {
+                    titleIdx = assignments.get(i).getAssignmentName().length();
+                    scoreIdxFinal = assignments.get(i).getAssignmentName().length();
+                }
+                titleIdx += 5;
+
+
+                String alignAssignmentScore = "%" + (titleIdx) + "s";
+                System.out.printf(alignAssignmentScore,assignment.getScores().get(studentIdx).toString());
+
             }
-            System.out.printf("%10s", calcStudentsAverage()[studentIdx]);
-            System.out.printf("\n");
+            String finalScoreAlign2 = "%" + (scoreIdxFinal + 5) + "s\n";
+            System.out.printf(finalScoreAlign2, Math.round(calcStudentsAverage()[studentIdx]) + "");
         }
 
     }
