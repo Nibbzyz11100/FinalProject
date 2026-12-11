@@ -20,22 +20,25 @@ public class Department {
      * @return true if every character is a letter or a space, false otherwise
      */
     public static boolean isDepartmentNameValid(String departmentName) {
+
         String allowedCharacters = "qwertyuiopasdfghjklzxcvbnm ";
 
         for (int index = 0; index < departmentName.length(); index++) {
-            if (!allowedCharacters.contains(departmentName.toLowerCase().substring(index, index+1))) {
+            if (!allowedCharacters.contains(departmentName.toLowerCase().substring(index, index+1)) ) {
                 return false;
             }
         }
-        return true;
+        return !departmentName.isEmpty();
     }
 
     public Department(String departmentName) {
         this.departmentName = isDepartmentNameValid(departmentName) ? Util.toTitleCase(departmentName) : null;
-        this.departmentId = isDepartmentNameValid(departmentName) ? String.format("%02d",++nextId) : null;
+        this.departmentId = isDepartmentNameValid(departmentName) ? String.format("D%02d",++nextId) : null;
     }
 
     public void setDepartmentName(String departmentName) {
+        if(isDepartmentNameValid(departmentName)) {
         this.departmentName = Util.toTitleCase(departmentName);
+        }
     }
 }

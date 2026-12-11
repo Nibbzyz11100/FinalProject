@@ -31,31 +31,29 @@ public class Address {
      * @return true if the postal code has a valid length and format, false otherwise
      */
     public static boolean isPostalCodeValid(String postalCode) {
-        boolean hasValidLength = (postalCode.length() == 6);
+        if (postalCode.length() == 6) {
+            return false;
+        };
 
         String letters = "qwertyuiopasdfghjklzxcvbnm";
         String digits = "1234567890";
 
         boolean hasValidFormat = true;
         for (int index = 0; index < 6; index++) {
-            if (index % 2 == 0) {
-                if (letters.contains(postalCode.toLowerCase().substring(index,index+1))) {
-                    continue;
-                } else {
-                    hasValidFormat = false;
+            if (index % 2 == 0 ) {
+                if (! letters.contains(postalCode.toLowerCase().substring(index,index+1))) {
+                  return false;
                 }
             }
             else {
-                if (digits.contains(postalCode.substring(index,index+1))) {
-                    continue;
-                } else {
-                    hasValidFormat = false;
+                if (!digits.contains(postalCode.substring(index,index+1))) {
+                    return false;
                 }
             }
         }
 
 
-        return (hasValidLength && hasValidFormat);
+        return (hasValidFormat);
     }
 
     public Address(int streetNo, String street, String city, Province province,String postalCode ) {
@@ -68,13 +66,17 @@ public class Address {
             this.postalCode = postalCode.toUpperCase();
         }
         else {
-            return;
+            this.streetNo = 0;
+            this.street = null;
+            this.city = null;
+            this.province = null;
+            this.postalCode = null;
         }
 
     }
 
     public void setPostalCode(String postalCode) {
-        this.postalCode = isPostalCodeValid(postalCode)?postalCode:null;
+        this.postalCode = isPostalCodeValid(postalCode)?postalCode.toUpperCase():null;
     }
 
 

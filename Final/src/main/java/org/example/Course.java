@@ -26,7 +26,7 @@ public class Course {
         this.department = department;
         this.assignments = new ArrayList<>();
         this.registeredStudents = new ArrayList<>();
-        this.courseId = String.format("C-D%s-%02d", department.getDepartmentId(), ++nextId);
+        this.courseId = String.format("C-%s-%02d", department.getDepartmentId(), ++nextId);
     }
 
     /**
@@ -66,14 +66,14 @@ public class Course {
      *
      * @return an array holding one weighted average per student
      */
-    double[] calcStudentsAverage() {
-        double[] averages = new double[registeredStudents.size()];
+    int[] calcStudentsAverage() {
+        int[] averages = new int[registeredStudents.size()];
 
         for (int index = 0; index < registeredStudents.size(); index++) {
-            double sum = 0;
+            int sum = 0;
             for (Assignment assignment : assignments) {
                 double weight = assignment.getWeight();
-                sum += (Integer.parseInt(assignment.getScores().toArray()[index].toString()) * weight);
+                sum = (int) (sum + (Integer.parseInt(assignment.getScores().toArray()[index].toString()) * weight));
             }
             averages[index] = sum;
         }
@@ -188,7 +188,7 @@ public class Course {
             String averageFormat = "%" + (averageColumnWidth) + "s ";
             System.out.printf(averageFormat, Math.round(assignment.calcAssignmentAvg()));
         }
-
+        System.out.printf("\n");
 
 
 
