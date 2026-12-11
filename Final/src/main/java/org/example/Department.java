@@ -26,7 +26,7 @@ public class Department {
         for (int index = 0; index < departmentName.length(); index++) {
             if (!allowedCharacters.contains(departmentName.toLowerCase().substring(index, index+1)) ) {
                 return false;
-            }
+             }
         }
         return !departmentName.isEmpty();
     }

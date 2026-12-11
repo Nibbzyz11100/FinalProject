@@ -64,7 +64,7 @@ public class Address {
             this.city = city;
             this.province = province;
             this.postalCode = postalCode.toUpperCase();
-        }
+         }
         else {
             this.streetNo = 0;
             this.street = null;

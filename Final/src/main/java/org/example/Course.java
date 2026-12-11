@@ -74,7 +74,7 @@ public class Course {
             for (Assignment assignment : assignments) {
                 double weight = assignment.getWeight();
                 sum = (int) (sum + (Integer.parseInt(assignment.getScores().toArray()[index].toString()) * weight));
-            }
+             }
             averages[index] = sum;
         }
 
