@@ -49,7 +49,7 @@ public class Assignment {
      *
      * @return the average score (NaN if there are no scores)
      */
-    double calcAssignmentAvg() {
+    public double calcAssignmentAvg() {
         double sum = 0;
 
         for (Integer score: scores) {

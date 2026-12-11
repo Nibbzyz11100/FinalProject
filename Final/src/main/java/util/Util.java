@@ -12,17 +12,20 @@ public class Util {
      * @return the title-cased string
      */
     public static String toTitleCase(String str) {
+        if (str.isEmpty()){
+            return "";
+        }
         String titleCased = str.substring(0,1).toUpperCase();
 
-        for (int index = 1; index < str.length(); index++) {
-            if (str.substring(index,index+1).equals(" ")) {
-                titleCased += " ";
-                titleCased += str.substring(index+1,index+2).toUpperCase();
-                ++index;
-            }else {
-                titleCased += str.substring(index,index+1).toLowerCase();
+        for (int i = 1; i < str.length(); i++) {
+            if (str.charAt(i) != ' ' && str.charAt(i-1)== ' ') {
+                titleCased += str.substring(i,i+1).toUpperCase();
+            }
+            else {
+                titleCased += str.substring(i,i+1).toLowerCase();
             }
         }
+
         return titleCased;
     }
 

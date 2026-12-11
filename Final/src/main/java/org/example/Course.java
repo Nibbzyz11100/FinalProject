@@ -40,7 +40,7 @@ public class Course {
             for (Assignment assignment : assignments) {
                 sum += assignment.getWeight();
             }
-            return (sum == 1.00);
+            return (sum >= 0.9999 && sum <= 1.0001);
         } else {
             return false;
         }
@@ -70,12 +70,12 @@ public class Course {
         int[] averages = new int[registeredStudents.size()];
 
         for (int index = 0; index < registeredStudents.size(); index++) {
-            int sum = 0;
+            double sum = 0;
             for (Assignment assignment : assignments) {
                 double weight = assignment.getWeight();
-                sum = (int) (sum + (Integer.parseInt(assignment.getScores().toArray()[index].toString()) * weight));
+                sum = (sum + (Integer.parseInt(assignment.getScores().toArray()[index].toString()) * weight));
              }
-            averages[index] = sum;
+            averages[index] = (int)sum;
         }
 
         return averages;

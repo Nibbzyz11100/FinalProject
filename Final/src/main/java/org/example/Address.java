@@ -39,14 +39,14 @@ public class Address {
         String digits = "1234567890";
 
         boolean hasValidFormat = true;
-        for (int index = 0; index < 6; index++) {
-            if (index % 2 == 0 ) {
-                if (!letters.contains(postalCode.toLowerCase().substring(index,index+1))) {
+        for (int i = 0; i < 6; i++) {
+            if (i % 2 == 0 ) {
+                if (!letters.contains(postalCode.toLowerCase().substring(i,i+1))) {
                   return false;
                 }
             }
             else {
-                if (!digits.contains(postalCode.substring(index,index+1))) {
+                if (!digits.contains(postalCode.substring(i,i+1))) {
                     return false;
                 }
             }
