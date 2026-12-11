@@ -6,10 +6,12 @@ import lombok.Setter;
 import lombok.ToString;
 
 import java.util.Locale;
+import java.util.Objects;
 
 @Getter
 
 @ToString
+@EqualsAndHashCode
 public class Address {
     enum Province {NB, NS, PEI, NL, QC, ON, MB, SK, AB, BC};//YK, NWT, NU aren't provinces but territories
     @Setter
@@ -22,32 +24,38 @@ public class Address {
     private Province province;
     private String postalCode;
 
+    /**
+     * Checks whether a postal code is 6 characters long and follows the letter-digit pattern (e.g. "A1B2C3").
+     *
+     * @param postalCode the postal code to check
+     * @return true if the postal code has a valid length and format, false otherwise
+     */
     public static boolean isPostalCodeValid(String postalCode) {
-        boolean lengthCheck = (postalCode.length() == 6);
+        boolean hasValidLength = (postalCode.length() == 6);
 
-        String alphabet = "qwertyuiopasdfghjklzxcvbnm";
-        String numbers = "1234567890";
+        String letters = "qwertyuiopasdfghjklzxcvbnm";
+        String digits = "1234567890";
 
-        boolean formatCheck = true;
-        for (int i = 0; i < 6; i++) {
-            if (i % 2 == 0) {
-                if (alphabet.contains(postalCode.toLowerCase().substring(i,i+1))) {
+        boolean hasValidFormat = true;
+        for (int index = 0; index < 6; index++) {
+            if (index % 2 == 0) {
+                if (letters.contains(postalCode.toLowerCase().substring(index,index+1))) {
                     continue;
                 } else {
-                    formatCheck = false;
+                    hasValidFormat = false;
                 }
             }
             else {
-                if (numbers.contains(postalCode.substring(i,i+1))) {
+                if (digits.contains(postalCode.substring(index,index+1))) {
                     continue;
                 } else {
-                    formatCheck = false;
+                    hasValidFormat = false;
                 }
             }
         }
 
 
-        return (lengthCheck && formatCheck);
+        return (hasValidLength && hasValidFormat);
     }
 
     public Address(int streetNo, String street, String city, Province province,String postalCode ) {
@@ -57,7 +65,7 @@ public class Address {
             this.street = street;
             this.city = city;
             this.province = province;
-            this.postalCode = postalCode;
+            this.postalCode = postalCode.toUpperCase();
         }
         else {
             return;
@@ -68,4 +76,7 @@ public class Address {
     public void setPostalCode(String postalCode) {
         this.postalCode = isPostalCodeValid(postalCode)?postalCode:null;
     }
+
+
+
 }

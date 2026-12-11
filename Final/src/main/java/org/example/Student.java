@@ -23,11 +23,17 @@ public class Student {
     private Department department;
     private ArrayList<Course> registeredCourses;
 
+    /**
+     * Registers this student in a course and adds a placeholder score of 0 to each of its assignments.
+     *
+     * @param course the course to register in
+     * @return true if the registration succeeded, false if already registered
+     */
     public boolean registerCourse (Course course) {
 
         if (!this.registeredCourses.contains(course)) {
             this.registeredCourses.add(course);
-            course.getStudents().add(this);
+            course.getRegisteredStudents().add(this);
 
             for (Assignment assignment: course.getAssignments()) {
                 assignment.getScores().add(0);
@@ -41,16 +47,22 @@ public class Student {
 
     }
 
+    /**
+     * Drops this student from a course and removes their scores from each of its assignments.
+     *
+     * @param course the course to drop
+     * @return true if the course was dropped, false if the student was not registered in it
+     */
     public boolean dropCourse (Course course) {
 
         if (this.registeredCourses.contains(course)) {
 
             for (Assignment assignment: course.getAssignments()) {
-                int idx = course.getStudents().indexOf(this);
-                assignment.getScores().remove(idx);
+                int studentIndex = course.getRegisteredStudents().indexOf(this);
+                assignment.getScores().remove(studentIndex);
             }
             this.registeredCourses.remove(course);
-            course.getStudents().remove(this);
+            course.getRegisteredStudents().remove(this);
             return true;
         }
         else {
@@ -70,7 +82,12 @@ public class Student {
 
 
 
-    public String toSimpleString() {
+    /**
+     * Converts the student to a short string with the ID, name and department name, as used by the course's toString.
+     *
+     * @return the simplified string representation of the student
+     */
+    public String toSimplifiedString() {
         return "Student{" +
                 "studentId='" + studentId + '\'' +
                 ", studentName='" + studentName + '\'' +
@@ -82,11 +99,11 @@ public class Student {
 
     @Override
     public String toString() {
-        ArrayList<String> courseData = new ArrayList<>();
+        ArrayList<String> courseDetails = new ArrayList<>();
         for(Course course: registeredCourses) {
-            courseData.add(course.getCourseId());
-            courseData.add(course.getCourseName());
-            courseData.add(course.getDepartment().toString());
+            courseDetails.add(course.getCourseId());
+            courseDetails.add(course.getCourseName());
+            courseDetails.add(course.getDepartment().toString());
         }
         return "Student{" +
                 "studentId='" + studentId + '\'' +
@@ -94,7 +111,7 @@ public class Student {
                 ", gender=" + gender +
                 ", address=" + address +
                 ", department=" + department+
-                ", registeredCourses=" + courseData +
+                ", registeredCourses=" + courseDetails +
                 '}';
     }
 }

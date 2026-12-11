@@ -5,21 +5,25 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
-import java.util.Objects;
-
 @ToString
 @Getter
+@EqualsAndHashCode
 public class Department {
-    private String deparmentId;
-    @Setter
+    private String departmentId;
     private String departmentName;
     private static int nextId = 0;
 
+    /**
+     * Checks whether a department name only contains letters (any case) and spaces.
+     *
+     * @param departmentName the department name to check
+     * @return true if every character is a letter or a space, false otherwise
+     */
     public static boolean isDepartmentNameValid(String departmentName) {
-        String alphabet = "qwertyuiopasdfghjklzxcvbnm ";
+        String allowedCharacters = "qwertyuiopasdfghjklzxcvbnm ";
 
-        for (int i = 0; i < departmentName.length(); i++) {
-            if (!alphabet.contains(departmentName.toLowerCase().substring(i, i+1))) {
+        for (int index = 0; index < departmentName.length(); index++) {
+            if (!allowedCharacters.contains(departmentName.toLowerCase().substring(index, index+1))) {
                 return false;
             }
         }
@@ -27,14 +31,11 @@ public class Department {
     }
 
     public Department(String departmentName) {
-        this.departmentName = isDepartmentNameValid(departmentName) ? departmentName : null;
-        this.deparmentId = isDepartmentNameValid(departmentName) ? String.format("%02d",++nextId) : null;
+        this.departmentName = isDepartmentNameValid(departmentName) ? Util.toTitleCase(departmentName) : null;
+        this.departmentId = isDepartmentNameValid(departmentName) ? String.format("%02d",++nextId) : null;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        Department that = (Department) o;
-        return Objects.equals(deparmentId, that.deparmentId) && Objects.equals(departmentName, that.departmentName);
+    public void setDepartmentName(String departmentName) {
+        this.departmentName = Util.toTitleCase(departmentName);
     }
 }

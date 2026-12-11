@@ -1,12 +1,15 @@
 package org.example;
 
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.ToString;
 
 import java.util.ArrayList;
 import java.util.Objects;
 import java.util.Random;
 
 @Getter
+@EqualsAndHashCode
 public class Assignment {
     private String assignmentId;
     private String assignmentName;
@@ -16,28 +19,36 @@ public class Assignment {
 
     public Assignment(String assignmentName, double weight) {
         this.assignmentId = String.format("%03d",++ nextId);
-        this.assignmentName = assignmentName;
+        this.assignmentName = (assignmentName.isEmpty())? "[Null]": assignmentName;
         this.weight = weight;
         this.scores = new ArrayList<>();
     }
 
-    public void generateRandomScores() {
-        Random randy = new Random();
+    /**
+     * Generates one random score, using a random band from 0 to 10 to pick its range, and adds it to the scores list.
+     */
+    public void generateRandomScore() {
+        Random random = new Random();
 
-        int scoreRange = randy.nextInt(0, 11);
+        int scoreBand = random.nextInt(0, 11);
 
-        this.getScores().add(switch (scoreRange) {
-            case 0 -> randy.nextInt(0, 60);
-            case 1, 2 -> randy.nextInt(60, 70);
-            case 3, 4 -> randy.nextInt(70, 80);
-            case 5, 6, 7, 8 -> randy.nextInt(80, 90);
-            case 9, 10 -> randy.nextInt(90, 100);
+        this.getScores().add(switch (scoreBand) {
+            case 0 -> random.nextInt(0, 60);
+            case 1, 2 -> random.nextInt(60, 70);
+            case 3, 4 -> random.nextInt(70, 80);
+            case 5, 6, 7, 8 -> random.nextInt(80, 90);
+            case 9, 10 -> random.nextInt(90, 100);
             default -> 0;
 
         });
 
     }
 
+    /**
+     * Calculates the average of all scores of this assignment.
+     *
+     * @return the average score (NaN if there are no scores)
+     */
     double calcAssignmentAvg() {
         double sum = 0;
 
@@ -48,11 +59,13 @@ public class Assignment {
         return sum/scores.size();
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        Assignment that = (Assignment) o;
-        return Double.compare(weight, that.weight) == 0 && Objects.equals(assignmentId, that.assignmentId) && Objects.equals(assignmentName, that.assignmentName) && Objects.equals(scores, that.scores);
-    }
 
+    @Override
+    public String toString() {
+        return "Assignment{" +
+                "assignmentId='" + assignmentId + '\'' +
+                ", assignmentName='" + assignmentName + '\'' +
+                ", weight=" + weight +
+                '}';
+    }
 }

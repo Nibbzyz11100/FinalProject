@@ -5,18 +5,17 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.util.ArrayList;
-import java.util.Objects;
-import java.util.Random;
 
 @Getter
 @Setter
+@EqualsAndHashCode
 public class Course {
 
     private String courseName;
     private double credits;
     private Department department;
     private ArrayList<Assignment> assignments;
-    private ArrayList<Student> students;
+    private ArrayList<Student> registeredStudents;
     private static int nextId = 0;
     private String courseId;
 
@@ -26,10 +25,15 @@ public class Course {
         this.credits = 0;
         this.department = department;
         this.assignments = new ArrayList<>();
-        this.students = new ArrayList<>();
-        this.courseId = String.format("C-D%s-%02d", department.getDeparmentId(), ++nextId);
+        this.registeredStudents = new ArrayList<>();
+        this.courseId = String.format("C-D%s-%02d", department.getDepartmentId(), ++nextId);
     }
 
+    /**
+     * Checks whether the weights of all assignments add up to exactly 1.00.
+     *
+     * @return true if the weights sum to 1.00, false otherwise (including when the list is null)
+     */
     boolean isAssignmentWeightValid() {
         if (assignments != null) {
             double sum = 0;
@@ -42,54 +46,84 @@ public class Course {
         }
     }
 
+    /**
+     * Adds a student to this course's student list if not already present.
+     *
+     * @param student the student to add
+     * @return true if the student was added, false if already registered
+     */
     boolean registerStudent(Student student) {
-        if (!students.contains(student)) {
-            students.add(student);
+        if (!registeredStudents.contains(student)) {
+            registeredStudents.add(student);
             return true;
         } else {
             return false;
         }
     }
 
+    /**
+     * Calculates the weighted average score of every registered student, in the same order as the student list.
+     *
+     * @return an array holding one weighted average per student
+     */
     double[] calcStudentsAverage() {
-        double[] avgs = new double[students.size()];
+        double[] averages = new double[registeredStudents.size()];
 
-        for (int i = 0; i < students.size(); i++) {
+        for (int index = 0; index < registeredStudents.size(); index++) {
             double sum = 0;
             for (Assignment assignment : assignments) {
                 double weight = assignment.getWeight();
-                sum += (Integer.parseInt(assignment.getScores().toArray()[i].toString()) * weight);
+                sum += (Integer.parseInt(assignment.getScores().toArray()[index].toString()) * weight);
             }
-            avgs[i] = sum;
+            averages[index] = sum;
         }
 
-        return avgs;
+        return averages;
     }
 
+    /**
+     * Generates one random score for each student in each assignment of this course.
+     */
     void generateScores() {
         for (Assignment assignment : assignments) {
-            for (Student student : students) {
-                assignment.generateRandomScores();
+            for (Student student : registeredStudents) {
+                assignment.generateRandomScore();
             }
         }
     }
 
-    int findLongestName() {
-        int studentNameLen = "Average".length();
-        for (Student student : students) {
-            studentNameLen = Math.max(student.getStudentName().length(), studentNameLen);
+    /**
+     * Finds the length of the longest student name (at least the length of "Average") to align the score table.
+     *
+     * @return the length of the longest student name
+     */
+    int findLongestStudentName() {
+        int longestLength = "Average".length();
+        for (Student student : registeredStudents) {
+            longestLength = Math.max(student.getStudentName().length(), longestLength);
         }
-        return studentNameLen;
+        return longestLength;
     }
 
+    /**
+     * Finds the length of the longest assignment name (at least the length of "Final Score") to align the score table.
+     *
+     * @return the length of the longest assignment name
+     */
     int findLongestAssignmentName() {
-        int assignmentNameLen = "Final Score".length();
+        int longestLength = "Final Score".length();
         for (Assignment assignment : assignments) {
-            assignmentNameLen = Math.max(assignment.getAssignmentName().length(), assignmentNameLen);
+            longestLength = Math.max(assignment.getAssignmentName().length(), longestLength);
         }
-        return assignmentNameLen;
+        return longestLength;
     }
 
+    /**
+     * Adds an assignment to this course if it is not already in the list.
+     *
+     * @param assignment the assignment to add
+     * @return true if the assignment was added, false if it already exists
+     */
     boolean addAssignment(Assignment assignment) {
         if (!assignments.contains(assignment)) {
             assignments.add(assignment);
@@ -100,57 +134,59 @@ public class Course {
 
     }
 
+    /**
+     * Prints a table of each student's assignment scores and final score, followed by a row of assignment averages.
+     */
     void displayScores() {
-        int longestName = findLongestName();
+        int longestStudentName = findLongestStudentName();
 
         System.out.printf("COURSE:%s(%s)\n", courseName, courseId);
-        int titleIdxfinal = longestName;
+        int finalColumnWidth = longestStudentName;
 
         for (Assignment assignment : assignments) {
-            int titleIdx;
+            int columnWidth;
             if (assignments.indexOf(assignment) == 0) {
-                titleIdx = findLongestAssignmentName() + findLongestName();
+                columnWidth = findLongestAssignmentName() + findLongestStudentName();
             } else {
-                titleIdx = findLongestAssignmentName();
+                columnWidth = findLongestAssignmentName();
             }
-            String alignAssignment = "%" + titleIdx + "s ";
+            String assignmentFormat = "%" + columnWidth + "s ";
 
-            System.out.printf(alignAssignment, assignment.getAssignmentName());
+            System.out.printf(assignmentFormat, assignment.getAssignmentName());
         }
-        String finalScoreAlign = "%" + (titleIdxfinal + 5) + "s\n";
-        System.out.printf(finalScoreAlign, "Final Score");
+        String finalScoreHeaderFormat = "%" + (finalColumnWidth + 5) + "s\n";
+        System.out.printf(finalScoreHeaderFormat, "Final Score");
 
-        for (Student student : students) {
-            int studentIdx = students.indexOf(student);
+        for (Student student : registeredStudents) {
+            int studentIndex = registeredStudents.indexOf(student);
             System.out.printf("%s", student.getStudentName());
-            int scoreIdxFinal = longestName - student.getStudentName().length();
             for (Assignment assignment : assignments) {
-                int titleIdx;
+                int columnWidth;
                 if (assignments.indexOf(assignment) == 0) {
-                    titleIdx = findLongestAssignmentName() + findLongestName() - student.getStudentName().length();
+                    columnWidth = findLongestAssignmentName() + findLongestStudentName() - student.getStudentName().length();
                 } else {
-                    titleIdx = findLongestAssignmentName();
+                    columnWidth = findLongestAssignmentName();
                 }
 
 
-                String alignAssignmentScore = "%" + (titleIdx) + "s ";
-                System.out.printf(alignAssignmentScore, assignment.getScores().get(studentIdx).toString());
+                String scoreFormat = "%" + (columnWidth) + "s ";
+                System.out.printf(scoreFormat, assignment.getScores().get(studentIndex).toString());
 
             }
-            String finalScoreAlign2 = "%" + ("final score".length() + 5) + "s\n";
-            System.out.printf(finalScoreAlign2, Math.round(calcStudentsAverage()[studentIdx]) + "");
+            String finalScoreRowFormat = "%" + ("final score".length() + 5) + "s\n";
+            System.out.printf(finalScoreRowFormat, Math.round(calcStudentsAverage()[studentIndex]) + "");
         }
         System.out.printf("Average");
-        int titleIdxAverage;
+        int averageColumnWidth;
         for (Assignment assignment : assignments) {
 
             if (assignments.indexOf(assignment) == 0) {
-                titleIdxAverage = findLongestAssignmentName() + findLongestName() - "average".length();
+                averageColumnWidth = findLongestAssignmentName() + findLongestStudentName() - "average".length();
             } else {
-                titleIdxAverage = findLongestAssignmentName();
+                averageColumnWidth = findLongestAssignmentName();
             }
-            String alignAssignmentScore = "%" + (titleIdxAverage) + "s ";
-            System.out.printf(alignAssignmentScore, Math.round(assignment.calcAssignmentAvg()));
+            String averageFormat = "%" + (averageColumnWidth) + "s ";
+            System.out.printf(averageFormat, Math.round(assignment.calcAssignmentAvg()));
         }
 
 
@@ -158,7 +194,12 @@ public class Course {
 
     }
 
-    public String toSimpleString() {
+    /**
+     * Converts the course to a short string with its name, credits, department name and ID.
+     *
+     * @return the simplified string representation of the course
+     */
+    public String toSimplifiedString() {
         return "Course{" +
                 "courseName='" + courseName + '\'' +
                 ", credits=" + credits +
@@ -167,18 +208,13 @@ public class Course {
                 '}';
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        Course course = (Course) o;
-        return Double.compare(credits, course.credits) == 0 && Objects.equals(courseName, course.courseName) && Objects.equals(department, course.department) && Objects.equals(assignments, course.assignments) && Objects.equals(students, course.students) && Objects.equals(courseId, course.courseId);
-    }
+
 
     @Override
     public String toString() {
-        ArrayList<String> studentsData = new ArrayList<>();
-        for(Student student: students) {
-            studentsData.add(student.toSimpleString());
+        ArrayList<String> studentSummaries = new ArrayList<>();
+        for(Student student: registeredStudents) {
+            studentSummaries.add(student.toSimplifiedString());
         }
 
         return "Course{" +
@@ -186,7 +222,7 @@ public class Course {
                 ", credits=" + credits +
                 ", department=" + department.getDepartmentName() +
                 ", assignments=" + assignments +
-                ", students=" + studentsData +
+                ", students=" + studentSummaries +
                 ", courseId='" + courseId + '\'' +
                 ", assignment weight valid=" + isAssignmentWeightValid() +
                 '}';
