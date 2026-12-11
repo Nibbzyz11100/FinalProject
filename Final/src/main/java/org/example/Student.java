@@ -27,6 +27,10 @@ public class Student {
         if (!this.registeredCourses.contains(course)) {
             this.registeredCourses.add(course);
             course.getStudents().add(this);
+
+            for (Assignment assignment: course.getAssignments()) {
+                assignment.getScores().add(0);
+            }
             return true;
 
         }
@@ -39,6 +43,11 @@ public class Student {
     public boolean dropCourse (Course course) {
 
         if (this.registeredCourses.contains(course)) {
+
+            for (Assignment assignment: course.getAssignments()) {
+                int idx = course.getStudents().indexOf(this);
+                assignment.getScores().remove(idx);
+            }
             this.registeredCourses.remove(course);
             course.getStudents().remove(this);
             return true;
