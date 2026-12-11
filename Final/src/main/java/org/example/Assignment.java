@@ -50,12 +50,17 @@ public class Assignment {
      */
     public double calcAssignmentAvg() {
         double sum = 0;
-
+        int size = scores.size();
         for (Integer score: scores) {
-            sum += score;
+            if (score == null) {
+                size--;
+            }
+            else{
+                sum += score;
+            }
         }
 
-        return sum/scores.size();
+        return sum/size;
     }
 
 

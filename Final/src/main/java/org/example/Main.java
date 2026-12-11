@@ -35,7 +35,7 @@ public class Main {
         course1.displayScores();
         stu3.registerCourse(course1);
         course1.displayScores();
-        stu2.dropCourse(course1);
+        stu3.dropCourse(course1);
         course1.displayScores();
 
     }

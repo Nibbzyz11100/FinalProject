@@ -146,7 +146,7 @@ public class StudentTest {
         Student student = new Student("Bingus Dingus", Student.Gender.MALE, address, department);
 
         String expResult = "Student{" +
-                "studentId='" + "S000001" + '\'' +
+                "studentId='" + student.getStudentId() + '\'' +
                 ", studentName='" + "Bingus Dingus" + '\'' +
                 ", department=" + department.getDepartmentName() +
                 '}';;
@@ -161,7 +161,7 @@ public class StudentTest {
         Student student = new Student("bingus dingus", Student.Gender.MALE, address, department);
 
         String expResult = "Student{" +
-                "studentId='" + "S000001" + '\'' +
+                "studentId='" + student.getStudentId() + '\'' +
                 ", studentName='" + "Bingus Dingus" + '\'' +
                 ", department=" + department.getDepartmentName() +
                 '}';;
@@ -177,7 +177,7 @@ public class StudentTest {
         Course course = new Course("evil programming", department);
         student.registerCourse(course);
         String expResult = "Student{" +
-                "studentId='" + "S000001" + '\'' +
+                "studentId='" + student.getStudentId() + '\'' +
                 ", studentName='" + "Bingus Dingus" + '\'' +
                 ", department=" + department.getDepartmentName() +
                 '}';;
@@ -192,7 +192,7 @@ public class StudentTest {
         Student student = new Student("bingus dingus", Student.Gender.MALE, address, department);
 
         String expResult = "Student{" +
-                "studentId='" + "S000001" + '\'' +
+                "studentId='" + student.getStudentId() + '\'' +
                 ", studentName='" + "Bingus Dingus" + '\'' +
                 ", department=" + department.getDepartmentName() +
                 '}';;

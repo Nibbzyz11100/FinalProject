@@ -9,7 +9,7 @@ import util.Util;
 import java.util.ArrayList;
 import java.util.Objects;
 
-@Setter
+
 @Getter
 @EqualsAndHashCode
 public class Student {
@@ -20,8 +20,11 @@ public class Student {
     private static int nextId = 0;
     private String studentName;
     private Gender gender;
+    @Setter
     private Address address;
+    @Setter
     private Department department;
+    @Setter
     private ArrayList<Course> registeredCourses;
 
     /**
@@ -37,7 +40,7 @@ public class Student {
             course.getRegisteredStudents().add(this);
 
             for (Assignment assignment: course.getAssignments()) {
-                assignment.getScores().add(0);
+                assignment.getScores().add(null);
             }
             return true;
 
@@ -111,8 +114,12 @@ public class Student {
                 ", studentName='" + studentName + '\'' +
                 ", gender=" + gender +
                 ", address=" + address +
-                ", department=" + department+
+                ", department=" + department.getDepartmentName()+
                 ", registeredCourses=" + courseDetails +
                 '}';
+    }
+
+    public void setStudentName(String studentName) {
+        this.studentName = Util.toTitleCase(studentName);
     }
 }

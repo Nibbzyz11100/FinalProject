@@ -3,8 +3,10 @@ package org.example;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
+import util.Util;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 @Getter
 @Setter
@@ -69,15 +71,20 @@ public class Course {
     int[] calcStudentsAverage() {
         int[] averages = new int[registeredStudents.size()];
 
-        for (int index = 0; index < registeredStudents.size(); index++) {
+        for (int i = 0; i < registeredStudents.size(); i++) {
             double sum = 0;
+
             for (Assignment assignment : assignments) {
                 double weight = assignment.getWeight();
-                sum = (sum + (Integer.parseInt(assignment.getScores().toArray()[index].toString()) * weight));
+                if (assignment.getScores().toArray()[i] == null){
+                    sum = -1;
+                }
+                else{
+                    sum = (sum + (Integer.parseInt(assignment.getScores().toArray()[i].toString()) * weight));
+                }
              }
-            averages[index] = (int)sum;
+            averages[i] = (int)sum;
         }
-
         return averages;
     }
 
@@ -126,7 +133,7 @@ public class Course {
      * @return true if the assignment was added, false if it already exists
      */
     boolean addAssignment(String assignmentName, double weight) {
-        Assignment assignment = new Assignment(assignmentName, weight);
+        Assignment assignment = new Assignment(Util.toTitleCase(assignmentName), weight);
         for (Assignment assignment1 : assignments) {
             if (assignment.equals(assignment1)){
                 return false;
@@ -173,7 +180,8 @@ public class Course {
 
 
                 String scoreFormat = "%" + (columnWidth) + "s ";
-                System.out.printf(scoreFormat, assignment.getScores().get(studentIndex).toString());
+
+                System.out.printf(scoreFormat, assignment.getScores().get(studentIndex));
 
             }
             String finalScoreRowFormat = "%" + ("final score".length() + 5) + "s\n";
