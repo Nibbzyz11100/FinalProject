@@ -10,6 +10,7 @@ import java.util.Objects;
 
 @Setter
 @Getter
+@EqualsAndHashCode
 public class Student {
 
     enum Gender{MALE, FEMALE}
@@ -64,7 +65,7 @@ public class Student {
         this.address = address;
         this.department = department;
         this.registeredCourses = new ArrayList<>();
-        this.studentId = String.format("%07d", ++nextId);
+        this.studentId = String.format("S%06d", ++nextId);
     }
 
 
@@ -73,29 +74,26 @@ public class Student {
         return "Student{" +
                 "studentId='" + studentId + '\'' +
                 ", studentName='" + studentName + '\'' +
-                ", department=" + department +
+                ", department=" + department.getDepartmentName() +
                 '}';
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        Student student = (Student) o;
-        return Objects.equals(studentId, student.studentId) && Objects.equals(studentName, student.studentName) && gender == student.gender && Objects.equals(address, student.address) && Objects.equals(department, student.department) && Objects.equals(registeredCourses, student.registeredCourses);
-    }
+
 
     @Override
     public String toString() {
         ArrayList<String> courseData = new ArrayList<>();
         for(Course course: registeredCourses) {
-            courseData.add(course.toSimpleString());
+            courseData.add(course.getCourseId());
+            courseData.add(course.getCourseName());
+            courseData.add(course.getDepartment().toString());
         }
         return "Student{" +
                 "studentId='" + studentId + '\'' +
                 ", studentName='" + studentName + '\'' +
                 ", gender=" + gender +
                 ", address=" + address +
-                ", department=" + department +
+                ", department=" + department+
                 ", registeredCourses=" + courseData +
                 '}';
     }
