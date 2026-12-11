@@ -8,7 +8,6 @@ import lombok.ToString;
 import java.util.ArrayList;
 import java.util.Objects;
 
-@ToString
 @Setter
 @Getter
 public class Student {
@@ -51,7 +50,7 @@ public class Student {
     }
 
     public Student(String studentName, Gender gender, Address address, Department department) {
-        this.studentName = studentName;
+        this.studentName = Util.toTitleCase(studentName);
         this.gender = gender;
         this.address = address;
         this.department = department;
@@ -76,4 +75,19 @@ public class Student {
         return Objects.equals(studentId, student.studentId) && Objects.equals(studentName, student.studentName) && gender == student.gender && Objects.equals(address, student.address) && Objects.equals(department, student.department) && Objects.equals(registeredCourses, student.registeredCourses);
     }
 
+    @Override
+    public String toString() {
+        ArrayList<String> courseData = new ArrayList<>();
+        for(Course course: registeredCourses) {
+            courseData.add(course.toSimpleString());
+        }
+        return "Student{" +
+                "studentId='" + studentId + '\'' +
+                ", studentName='" + studentName + '\'' +
+                ", gender=" + gender +
+                ", address=" + address +
+                ", department=" + department +
+                ", registeredCourses=" + courseData +
+                '}';
+    }
 }
