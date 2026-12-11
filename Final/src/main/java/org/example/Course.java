@@ -121,16 +121,19 @@ public class Course {
     /**
      * Adds an assignment to this course if it is not already in the list.
      *
-     * @param assignment the assignment to add
+     * @param weight the weight of assignment to add
+     * @param assignmentName the name of assignment to add
      * @return true if the assignment was added, false if it already exists
      */
-    boolean addAssignment(Assignment assignment) {
-        if (!assignments.contains(assignment)) {
-            assignments.add(assignment);
-            return true;
-        } else {
-            return false;
+    boolean addAssignment(String assignmentName, double weight) {
+        Assignment assignment = new Assignment(assignmentName, weight);
+        for (Assignment assignment1 : assignments) {
+            if (assignment.equals(assignment1)){
+                return false;
+            }
         }
+        assignments.add(assignment);
+        return true;
 
     }
 

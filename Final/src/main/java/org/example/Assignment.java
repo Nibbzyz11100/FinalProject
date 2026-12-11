@@ -9,7 +9,6 @@ import java.util.Objects;
 import java.util.Random;
 
 @Getter
-@EqualsAndHashCode
 public class Assignment {
     private String assignmentId;
     private String assignmentName;
@@ -68,4 +67,12 @@ public class Assignment {
                 ", weight=" + weight +
                 '}';
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Assignment that = (Assignment) o;
+        return Double.compare(weight, that.weight) == 0 && Objects.equals(assignmentName, that.assignmentName) && Objects.equals(scores, that.scores);
+    }
+
 }

@@ -26,13 +26,9 @@ public class Main {
         stu2.registerCourse(course1);
 
 
-        Assignment assignment = new Assignment("", 0.3);
-        Assignment assignment2 = new Assignment("piss", 0.3);
-        Assignment assignment3 = new Assignment("1", 0.4);
-
-        course1.addAssignment(assignment);
-        course1.addAssignment(assignment3);
-        course1.addAssignment(assignment2);
+        course1.addAssignment("", 0.3);
+        course1.addAssignment("piss", 0.3);
+        course1.addAssignment("1", 0.4);
 
         System.out.println(course1);
         course1.generateScores();

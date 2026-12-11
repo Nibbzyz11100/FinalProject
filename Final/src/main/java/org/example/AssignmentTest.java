@@ -24,11 +24,12 @@ public class AssignmentTest {
         Student student3 = new Student("emploice muswushhens", Student.Gender.MALE, address, department);
         Course course = new Course("Evil math", department);
 
-        Assignment assignment = new Assignment("test",1.0);
+
         student.registerCourse(course);
         student2.registerCourse(course);
         student3.registerCourse(course);
-        course.addAssignment(assignment);
+        course.addAssignment("test",1.0);
+        Assignment assignment = course.getAssignments().getFirst();
         course.generateScores();
         ArrayList<Integer> scores = course.getAssignments().getFirst().getScores();
         scores.set(0,80);
@@ -46,10 +47,11 @@ public class AssignmentTest {
         Student student2 = new Student("ladis washeroum", Student.Gender.MALE, address, department);
         Course course = new Course("Evil math", department);
 
-        Assignment assignment = new Assignment("test",1.0);
+
         student.registerCourse(course);
         student2.registerCourse(course);
-        course.addAssignment(assignment);
+        course.addAssignment("test",1.0);
+        Assignment assignment = course.getAssignments().getFirst();
         course.generateScores();
         ArrayList<Integer> scores = course.getAssignments().getFirst().getScores();
         scores.set(0,85);
@@ -64,10 +66,10 @@ public class AssignmentTest {
         Department department = new Department("Math");
         Student student = new Student("bingus dingus", Student.Gender.MALE, address, department);
         Course course = new Course("Evil math", department);
-
-        Assignment assignment = new Assignment("test",1.0);
+        course.addAssignment("test",1.0);
+        Assignment assignment = course.getAssignments().getFirst();
         student.registerCourse(course);
-        course.addAssignment(assignment);
+
         course.generateScores();
         ArrayList<Integer> scores = course.getAssignments().getFirst().getScores();
         scores.set(0,75);
@@ -85,11 +87,11 @@ public class AssignmentTest {
         Student student3 = new Student("emploice muswushhens", Student.Gender.MALE, address, department);
         Course course = new Course("Evil math", department);
 
-        Assignment assignment = new Assignment("test",1.0);
         student.registerCourse(course);
         student2.registerCourse(course);
         student3.registerCourse(course);
-        course.addAssignment(assignment);
+        course.addAssignment("test",1.0);
+        Assignment assignment = course.getAssignments().getFirst();
         course.generateScores();
         ArrayList<Integer> scores = course.getAssignments().getFirst().getScores();
         scores.set(0,0);
@@ -102,13 +104,12 @@ public class AssignmentTest {
 
     @Test
     public void calcAssignmentAvg5() {
-        Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
         Department department = new Department("Math");
         Course course = new Course("Evil math", department);
 
-        Assignment assignment = new Assignment("test",1.0);
 
-        course.addAssignment(assignment);
+        course.addAssignment("test",1.0);
+        Assignment assignment = course.getAssignments().getFirst();
 
         double expResult = Double.NaN;
         double Result = assignment.calcAssignmentAvg();
