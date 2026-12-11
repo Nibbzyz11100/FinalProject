@@ -7,11 +7,13 @@ import java.util.ArrayList;
 
 public class AssignmentTest {
     /*
-    case 1: general case ([80, 90, 100])
-    case 2: average with a decimal ([85, 86])
-    case 3: single score ([75])
-    case 4: all zeros ([0, 0, 0])
-    case 5: empty list ([])
+    calcAssignmentAvg
+    Scores are first generated through the course, then overwritten with the listed values.
+    case 1: general case, three scores that average to a whole number ([80, 90, 100])
+    case 2: two scores that average to a decimal ([85, 86])
+    case 3: a single score ([75])
+    case 4: every score is zero ([0, 0, 0])
+    case 5: assignment with no scores returns NaN ([])
      */
     @Test
     public void calcAssignmentAvg1() {
@@ -114,8 +116,9 @@ public class AssignmentTest {
     }
 
     /*
-    case 1: general case ("assignment1", 0.3)
-    case 2: empty name ("", 0.3)
+    toString
+    case 1: general case, assignment with a name and a weight ("assignment", 0.3)
+    case 2: empty name is replaced by "[Null]" ("", 0.3)
      */
 
     @Test

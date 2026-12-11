@@ -4,11 +4,12 @@ import org.junit.Assert;
 import org.junit.Test;
 public class DepartmentTest {
     /*
-    case 1: general case, letters and a space ("Computer Science")
-    case 2: contains digits ("Math101")
-    case 3: contains a special character ("Art-History")
-    case 4: empty string ("")
-    case 5: only spaces ("   ")
+    isDepartmentNameValid
+    case 1: general case, letters and a space are accepted ("Computer Science")
+    case 2: name containing digits is rejected ("Math101")
+    case 3: name containing a special character is rejected ("Art-History")
+    case 4: empty string is rejected ("")
+    case 5: name made only of spaces is rejected ("     ")
      */
 
     @Test

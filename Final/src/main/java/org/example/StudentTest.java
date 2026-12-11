@@ -4,10 +4,12 @@ import org.junit.Assert;
 import org.junit.Test;
 public class StudentTest {
     /*
-    case 1: general case, new course with 3 assignments (course1)
-    case 2: same course registered twice (course1, course1)
-    case 3: two different courses (course1, course2)
-    case 4: course that already has other students (course1 with stu1 and stu2 registered)
+    registerCourse
+    The courses have no assignments, and only the returned boolean is checked.
+    case 1: general case, student registers in a new course and returns true (stu1, course1)
+    case 2: same course registered a second time returns false (stu1, course1, course1)
+    case 3: two different courses both register and return true (stu1, course1, course2)
+    case 4: student registers in a course that already has two other students and returns true (stu2 and stu3 registered first, then stu1)
      */
     @Test
     public void registercourse1() {
@@ -65,10 +67,12 @@ public class StudentTest {
     }
 
     /*
-    case 1: general case, registered course (course1)
-    case 2: course the student never registered in (course1)
-    case 3: middle student of three drops the course (stu2 out of stu1, stu2, stu3)
-    case 4: drop, then register again (course1, course1)
+    dropCourse
+    The courses have no assignments, and only the returned boolean is checked.
+    case 1: general case, registered course is dropped and returns true (stu1 registered in course1)
+    case 2: course the student never registered in returns false (stu1, course1)
+    case 3: middle student of three drops the course and returns true (stu1, stu2, stu3 registered, stu2 drops)
+    case 4: student drops a course, then registers in it again and returns true (stu1, course1, course1)
      */
 
     @Test
@@ -128,10 +132,11 @@ public class StudentTest {
     }
 
     /*
-    case 1: general case (stu1 in "Programming")
-    case 2: name that needed title case ("bingus dingus")
-    case 3: student registered in courses (student with course)
-    case 4: invalid department (student with null department)
+    toSimplifiedString
+    case 1: general case, name already in title case ("Bingus Dingus", department "Programming")
+    case 2: lowercase name is converted to title case ("bingus dingus", department "Math")
+    case 3: student registered in a course, and the course does not appear in the output ("bingus dingus", department "Programming", course1)
+    case 4: student whose department was created with an invalid name ("bingus dingus", department "Cool math!!")
      */
 
     @Test
@@ -197,10 +202,11 @@ public class StudentTest {
     }
 
     /*
-    case 1: general case, student with one course (stu1 with course1)
-    case 2: no registered courses (stu1)
-    case 3: two registered courses (stu1 with course1, course2)
-    case 4: null address (student with null address)
+    toString
+    case 1: general case, student registered in one course (stu1, course1)
+    case 2: student with no registered courses, so the course list is empty (stu1)
+    case 3: student registered in two courses, both listed in order (stu1, course1, course2)
+    case 4: address created with an invalid postal code, so every address field is null (postal code "STINKY", stu1, course1)
      */
     @Test
     public void toString1() {

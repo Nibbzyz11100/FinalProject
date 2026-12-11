@@ -8,12 +8,13 @@ import java.util.Arrays;
 
 public class CourseTest {
     /*
+    isAssignmentWeightValid
     case 1: general case, weights add up to 1 (0.3, 0.3, 0.4)
-    case 2: floating-point, same weights in unlucky order (0.7, 0.2, 0.1)
-    case 3: ten weights of 0.1 (0.1 ten times)
-    case 4: no assignments ([])
-    case 5: weights add up to less than 1 (0.3, 0.3, 0.3)
-    case 6: weights add up to more than 1 (0.6, 0.6)
+    case 2: weights whose floating-point sum is slightly below 1 are still valid (0.7, 0.2, 0.1)
+    case 3: ten weights of 0.1 add up to 1 and are valid (0.1 ten times)
+    case 4: course with no assignments is not valid ([])
+    case 5: weights add up to less than 1 and are not valid (0.3, 0.3, 0.3)
+    case 6: weights add up to more than 1 and are not valid (0.6, 0.6)
      */
     @Test
     public void isAssignmentWeightValid1() {
@@ -110,11 +111,13 @@ public class CourseTest {
     }
 
     /*
-    case 1: general case, student appears exactly once in the course (course1 without assignments, stu1)
-    case 2: same student twice (course1, stu1, stu1)
-    case 3: course with 3 assignments, each gets exactly one entry for the student (course1 with 3 assignments, stu1)
-    case 4: opposite direction first, then registerStudent (stu1.registerCourse(course1), then course1.registerStudent(stu1))
-    case 5: two students, order kept, each assignment has 2 entries (course1, stu1, stu2)
+    registerStudent
+    Only the returned boolean is checked in these cases.
+    case 1: general case, new student on a course with no assignments returns true (course, stu1)
+    case 2: same student registered a second time returns false (course, stu1, stu1)
+    case 3: new student on a course with 3 assignments returns true (course with 3 assignments, stu1)
+    case 4: same student registered a second time returns false, repeats case 2 (course, stu1, stu1)
+    case 5: second student on a course that already has a student returns true (course, stu2 first, then stu1)
      */
     @Test
     public void registerStudent1() {
@@ -184,11 +187,13 @@ public class CourseTest {
 
     }
     /*
-    case 1: general case, all scores equal (scores 85, 85, 85, weights 0.3, 0.3, 0.4)
-    case 2: mixed scores (scores 80, 90, 100, weights 0.3, 0.3, 0.4)
-    case 3: two students, results in registration order (stu1 all 100, stu2 all 50)
-    case 4: no students ([])
-    case 5: a null placeholder, relevant once placeholders become null (stu1 scores null, null, null)
+    calcStudentsAverage
+    Scores are first generated through the course, then overwritten with the listed values.
+    case 1: general case, every score is 85 and the average stays 85 (3 students, weights 0.3, 0.3, 0.4)
+    case 2: a different score per assignment, same for every student (scores 80, 90, 100, weights 0.3, 0.3, 0.4)
+    case 3: two students, averages come back in registration order (stu1 all 100, stu2 all 50, weights 0.5, 0.5)
+    case 4: course with no students gives an empty array ([])
+    case 5: student who registers after the scores exist gets a placeholder 0 and averages 0 (stu1 and stu2 all 85, stu3 registered later)
      */
 
     @Test
@@ -345,11 +350,13 @@ public class CourseTest {
     }
 
     /*
-    case 1: general case, by name and weight (addAssignment("quiz", 0.3))
-    case 2: same name and weight twice, always true with 2 distinct IDs (addAssignment("quiz", 0.3) twice)
-    case 3: added after students registered, one entry per student (stu1, stu2 registered, then add "quiz")
-    case 4: added after generateScores, displayScores must not throw (3 students, generateScores, then add "quiz")
-    case 5: order of several assignments is kept ("a", "b", "c")
+    addAssignment
+    These cases call addAssignment with an Assignment object, and only the returned boolean is checked.
+    case 1: general case, new assignment is added and returns true (assignment "test", weight 0.3)
+    case 2: same assignment added a second time returns false (assignment "test" added twice)
+    case 3: assignment added after a student has registered returns true (stu1 registered, then add "test")
+    case 4: assignment added after generateScores was called returns true (stu1 registered, generateScores, then add "test")
+    case 5: third assignment added after two others returns true (stu1 registered, add "test" and "test2", then "test3")
      */
     @Test
     public void addAssignment1() {
