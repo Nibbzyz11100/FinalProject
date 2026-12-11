@@ -37,7 +37,7 @@ public class Assignment {
             case 1, 2 -> random.nextInt(60, 70);
             case 3, 4 -> random.nextInt(70, 80);
             case 5, 6, 7, 8 -> random.nextInt(80, 90);
-            case 9, 10 -> random.nextInt(90, 100);
+            case 9, 10 -> random.nextInt(90, 101);
             default -> 0;
 
         });

@@ -54,7 +54,7 @@ public class Course {
      */
     boolean registerStudent(Student student) {
         if (!registeredStudents.contains(student)) {
-            registeredStudents.add(student);
+            student.registerCourse(this);
             return true;
         } else {
             return false;

@@ -31,7 +31,7 @@ public class Address {
      * @return true if the postal code has a valid length and format, false otherwise
      */
     public static boolean isPostalCodeValid(String postalCode) {
-        if (postalCode.length() == 6) {
+        if (postalCode.length() != 6) {
             return false;
         };
 
@@ -41,7 +41,7 @@ public class Address {
         boolean hasValidFormat = true;
         for (int index = 0; index < 6; index++) {
             if (index % 2 == 0 ) {
-                if (! letters.contains(postalCode.toLowerCase().substring(index,index+1))) {
+                if (!letters.contains(postalCode.toLowerCase().substring(index,index+1))) {
                   return false;
                 }
             }
