@@ -27,7 +27,7 @@ public class Student {
     private ArrayList<Course> registeredCourses;
 
     /**
-     * Registers this student in a course and adds a placeholder score of 0 to each of its assignments.
+     * Registers this student in a course and adds a null placeholder score to each of its assignments.
      *
      * @param course the course to register in
      * @return true if the registration succeeded, false if already registered

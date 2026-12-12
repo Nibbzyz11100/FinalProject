@@ -46,10 +46,10 @@ public class Course {
     }
 
     /**
-     * Adds a student to this course's student list if not already present.
+     * Registers a student in this course, which also adds a null placeholder score to each assignment, if not already registered.
      *
-     * @param student the student to add
-     * @return true if the student was added, false if already registered
+     * @param student the student to register
+     * @return true if the student was registered, false if already registered
      */
     public boolean registerStudent(Student student) {
         if (!registeredStudents.contains(student)) {
@@ -85,7 +85,7 @@ public class Course {
     }
 
     /**
-     * Generates one random score for each student in each assignment of this course.
+     * Generates one random score for each student in each assignment, then adds a "Final Score" assignment holding each student's weighted average.
      */
     public void generateScores() {
         for (Assignment assignment : assignments) {
