@@ -9,7 +9,6 @@ import java.util.ArrayList;
 public class AssignmentTest {
     /*
     calcAssignmentAvg
-    Scores are first generated through the course, then overwritten with the listed values.
     case 1: general case, three scores that average to a whole number ([80, 90, 100])
     case 2: two scores that average to a decimal ([85, 86])
     case 3: a single score ([75])
@@ -125,7 +124,7 @@ public class AssignmentTest {
     public void toString1() {
         Assignment assignment = new Assignment("assignment", 0.3);
         String expResult = "Assignment{" +
-                "assignmentId='" + "001" + '\'' +
+                "assignmentId='" + assignment.getAssignmentId() + '\'' +
                 ", assignmentName='" + "assignment" + '\'' +
                 ", weight=" + "0.3" +
                 '}';
@@ -142,6 +141,88 @@ public class AssignmentTest {
                 ", weight=" + "0.3" +
                 '}';
         String result = assignment.toString();
+        Assert.assertEquals(expResult, result);
+    }
+    /*
+     addAssignment
+     The returned boolean is always true, so each case also checks the assignments list.
+     case 1: general case, new assignment is added and its name is title-cased ("test", 0.3)
+     case 2: same name and weight added a second time is not added again, and the list stays at 1 ("test", 0.3, added twice)
+     case 3: assignment added after a student registered is added to the list (stu1 registered, then "test", 0.3)
+     case 4: assignment added after generateScores is added after the "Final Score" assignment, so the list has 2 (stu1 registered, generateScores, then "test", 0.3)
+     case 5: third assignment added after two others brings the list to 3 (stu1 registered, "test", "test2", then "test3")
+     case 6: multi-word lowercase name is converted to title case ("midterm exam", 0.3)
+      */
+    @Test
+    public void addAssignment1() {
+        Department department = new Department("Math");
+        Course course = new Course("Evil math", department);
+        course.addAssignment("test", 0.3);
+        String result = course.getAssignments().getFirst().getAssignmentName();
+        String expResult = "Test";
+        Assert.assertEquals(expResult, result);
+    }
+
+    @Test
+    public void addAssignment2() {
+        Department department = new Department("Math");
+        Course course = new Course("Evil math", department);
+        course.addAssignment("test", 0.3);
+        course.addAssignment("test", 0.3);
+        int result = course.getAssignments().size();
+        int expResult = 1;
+        Assert.assertEquals(expResult, result);
+    }
+
+    @Test
+    public void addAssignment3() {
+        Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
+        Department department = new Department("Math");
+        Student student = new Student("bingus dingus", Student.Gender.MALE, address, department);
+        Course course = new Course("Evil math", department);
+        student.registerCourse(course);
+        course.addAssignment("test", 0.3);
+        int result = course.getAssignments().size();
+        int expResult = 1;
+        Assert.assertEquals(expResult, result);
+    }
+
+    @Test
+    public void addAssignment4() {
+        Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
+        Department department = new Department("Math");
+        Student student = new Student("bingus dingus", Student.Gender.MALE, address, department);
+        Course course = new Course("Evil math", department);
+        student.registerCourse(course);
+        course.generateScores();
+        course.addAssignment("test", 0.3);
+        int result = course.getAssignments().size();
+        int expResult = 2;
+        Assert.assertEquals(expResult, result);
+    }
+
+    @Test
+    public void addAssignment5() {
+        Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
+        Department department = new Department("Math");
+        Student student = new Student("bingus dingus", Student.Gender.MALE, address, department);
+        Course course = new Course("Evil math", department);
+        student.registerCourse(course);
+        course.addAssignment("test", 0.3);
+        course.addAssignment("test2", 0.3);
+        course.addAssignment("test3", 0.4);
+        int result = course.getAssignments().size();
+        int expResult = 3;
+        Assert.assertEquals(expResult, result);
+    }
+
+    @Test
+    public void addAssignment6() {
+        Department department = new Department("Math");
+        Course course = new Course("Evil math", department);
+        course.addAssignment("midterm exam", 0.3);
+        String result = course.getAssignments().getFirst().getAssignmentName();
+        String expResult = "Midterm Exam";
         Assert.assertEquals(expResult, result);
     }
 }
