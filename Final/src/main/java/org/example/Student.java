@@ -13,7 +13,7 @@ import java.util.Objects;
 @EqualsAndHashCode
 public class Student {
 
-    enum Gender {MALE, FEMALE}
+    public enum Gender {MALE, FEMALE}
 
     private String studentId;
     private static int nextId = 0;

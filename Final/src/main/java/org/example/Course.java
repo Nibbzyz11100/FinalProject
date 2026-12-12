@@ -6,7 +6,6 @@ import lombok.Setter;
 import util.Util;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 
 @Getter
 @Setter
@@ -30,7 +29,7 @@ public class Course {
     }
 
     /**
-     * Checks whether the weights of all assignments add up to exactly 1.00.
+     * Checks whether the weights of all assignments add up to 1.00 (within a tolerance of 0.0001).
      *
      * @return true if the weights sum to 1.00, false otherwise (including when the list is null)
      */
@@ -52,7 +51,7 @@ public class Course {
      * @param student the student to add
      * @return true if the student was added, false if already registered
      */
-    boolean registerStudent(Student student) {
+    public boolean registerStudent(Student student) {
         if (!registeredStudents.contains(student)) {
             student.registerCourse(this);
             return true;
@@ -66,7 +65,7 @@ public class Course {
      *
      * @return an array holding one weighted average per student
      */
-    int[] calcStudentsAverage() {
+    public int[] calcStudentsAverage() {
         int[] averages = new int[registeredStudents.size()];
 
         for (int i = 0; i < registeredStudents.size(); i++) {
@@ -88,7 +87,7 @@ public class Course {
     /**
      * Generates one random score for each student in each assignment of this course.
      */
-    void generateScores() {
+    public void generateScores() {
         for (Assignment assignment : assignments) {
             for (Student student : registeredStudents) {
                 assignment.generateRandomScore();
@@ -128,13 +127,13 @@ public class Course {
     }
 
     /**
-     * Adds an assignment to this course if it is not already in the list.
+     * Adds an assignment to this course unless an equal assignment is already in the list.
      *
-     * @param weight the weight of assignment to add
-     * @param assignmentName the name of assignment to add
-     * @return true if the assignment was added, false if it already exists
+     * @param assignmentName the name of the assignment to add
+     * @param weight the weight of the assignment to add
+     * @return always true, even when an equal assignment already exists and nothing is added
      */
-    boolean addAssignment(String assignmentName, double weight) {
+    public boolean addAssignment(String assignmentName, double weight) {
         Assignment assignment = new Assignment(Util.toTitleCase(assignmentName), weight);
         for (Assignment assignment1 : assignments) {
             if (assignment.equals(assignment1)) {
@@ -148,11 +147,8 @@ public class Course {
     /**
      * Prints a table of each student's assignment scores and final score, followed by a row of assignment averages.
      */
-    void displayScores() {
-        int longestStudentName = findLongestStudentName();
-
+    public void displayScores() {
         System.out.printf("Course:%s(%s)\n", courseName, courseId);
-        int finalColumnWidth = longestStudentName;
 
         for (Assignment assignment : assignments) {
             int columnWidth;
@@ -187,7 +183,7 @@ public class Course {
         int averageColumnWidth;
         for (Assignment assignment : assignments) {
             if (assignments.indexOf(assignment) == 0) {
-                averageColumnWidth = findLongestAssignmentName() + findLongestStudentName() - "average".length();
+                averageColumnWidth = findLongestAssignmentName() + findLongestStudentName() - "Average".length();
             } else {
                 averageColumnWidth = findLongestAssignmentName();
             }

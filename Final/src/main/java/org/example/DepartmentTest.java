@@ -1,6 +1,5 @@
 package org.example;
 
-import junit.framework.TestCase;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -13,7 +12,6 @@ public class DepartmentTest {
     case 4: empty string is rejected ("")
     case 5: name made only of spaces is rejected ("     ")
      */
-
     @Test
     public void isDepartmentNameValid1() {
         String input = "Computer Science";

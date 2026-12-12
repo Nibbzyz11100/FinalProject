@@ -112,8 +112,8 @@ public class CourseTest {
         Course course = new Course("Evil math", department);
 
         boolean expResult = true;
-        boolean Result = course.registerStudent(student);
-        Assert.assertEquals(expResult, Result);
+        boolean result = course.registerStudent(student);
+        Assert.assertEquals(expResult, result);
     }
 
     @Test
@@ -124,8 +124,8 @@ public class CourseTest {
         Course course = new Course("Evil math", department);
         course.registerStudent(student);
         boolean expResult = false;
-        boolean Result = course.registerStudent(student);
-        Assert.assertEquals(expResult, Result);
+        boolean result = course.registerStudent(student);
+        Assert.assertEquals(expResult, result);
     }
 
     @Test
@@ -139,8 +139,8 @@ public class CourseTest {
         course.addAssignment("test3", 1);
 
         boolean expResult = true;
-        boolean Result = course.registerStudent(student);
-        Assert.assertEquals(expResult, Result);
+        boolean result = course.registerStudent(student);
+        Assert.assertEquals(expResult, result);
     }
 
     @Test
@@ -151,8 +151,8 @@ public class CourseTest {
         Course course = new Course("Evil math", department);
         course.registerStudent(student);
         boolean expResult = false;
-        boolean Result = course.registerStudent(student);
-        Assert.assertEquals(expResult, Result);
+        boolean result = course.registerStudent(student);
+        Assert.assertEquals(expResult, result);
     }
 
     @Test
@@ -164,8 +164,8 @@ public class CourseTest {
         Course course = new Course("Evil math", department);
         course.registerStudent(student2);
         boolean expResult = true;
-        boolean Result = course.registerStudent(student);
-        Assert.assertEquals(expResult, Result);
+        boolean result = course.registerStudent(student);
+        Assert.assertEquals(expResult, result);
     }
 
     /*
@@ -201,8 +201,8 @@ public class CourseTest {
         }
 
         int[] expResult = {85, 85, 85};
-        int[] Result = course.calcStudentsAverage();
-        Assert.assertEquals(Arrays.toString(expResult), Arrays.toString(Result));
+        int[] result = course.calcStudentsAverage();
+        Assert.assertEquals(Arrays.toString(expResult), Arrays.toString(result));
     }
 
     @Test
@@ -228,8 +228,8 @@ public class CourseTest {
             }
         }
         int[] expResult = {91, 91, 91};
-        int[] Result = course.calcStudentsAverage();
-        Assert.assertEquals(Arrays.toString(expResult), Arrays.toString(Result));
+        int[] result = course.calcStudentsAverage();
+        Assert.assertEquals(Arrays.toString(expResult), Arrays.toString(result));
     }
 
     @Test
@@ -252,8 +252,8 @@ public class CourseTest {
         scores1.set(1, 50);
         scores2.set(1, 50);
         int[] expResult = {100, 50};
-        int[] Result = course.calcStudentsAverage();
-        Assert.assertEquals(Arrays.toString(expResult), Arrays.toString(Result));
+        int[] result = course.calcStudentsAverage();
+        Assert.assertEquals(Arrays.toString(expResult), Arrays.toString(result));
     }
 
     @Test
@@ -267,8 +267,8 @@ public class CourseTest {
         course.generateScores();
 
         int[] expResult = new int[0];
-        int[] Result = course.calcStudentsAverage();
-        Assert.assertEquals(Arrays.toString(expResult), Arrays.toString(Result));
+        int[] result = course.calcStudentsAverage();
+        Assert.assertEquals(Arrays.toString(expResult), Arrays.toString(result));
     }
 
     @Test
@@ -296,8 +296,8 @@ public class CourseTest {
 
         student3.registerCourse(course);
         int[] expResult = {85, 85, -1};
-        int[] Result = course.calcStudentsAverage();
-        Assert.assertEquals(Arrays.toString(expResult), Arrays.toString(Result));
+        int[] result = course.calcStudentsAverage();
+        Assert.assertEquals(Arrays.toString(expResult), Arrays.toString(result));
     }
 
     /*

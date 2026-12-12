@@ -12,7 +12,7 @@ import java.util.Objects;
 @ToString
 @EqualsAndHashCode
 public class Address {
-    enum Province {NB, NS, PEI, NL, QC, ON, MB, SK, AB, BC}; //YK, NWT, NU aren't provinces but territories
+    public enum Province {NB, NS, PEI, NL, QC, ON, MB, SK, AB, BC}; //YK, NWT, NU aren't provinces but territories
     @Setter
     private int streetNo;
     @Setter

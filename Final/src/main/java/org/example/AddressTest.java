@@ -1,6 +1,5 @@
 package org.example;
 
-import junit.framework.TestCase;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -14,7 +13,6 @@ public class AddressTest {
     case 5: too long, 7 characters, is rejected ("A1B2C3D")
     case 6: empty string is rejected ("")
      */
-
     @Test
     public void isPostalCodeValid1() {
         String input = "A1B2C3";

@@ -14,43 +14,43 @@ public class StudentTest {
     case 4: student registers in a course that already has two other students and returns true (stu2 and stu3 registered first, then stu1)
      */
     @Test
-    public void registercourse1() {
+    public void registerCourse1() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
         Department department = new Department("Math");
         Student student = new Student("bingus dingus", Student.Gender.MALE, address, department);
         Course course = new Course("Evil math", department);
         boolean expResult = true;
-        boolean Result = student.registerCourse(course);
-        Assert.assertEquals(expResult, Result);
+        boolean result = student.registerCourse(course);
+        Assert.assertEquals(expResult, result);
     }
 
     @Test
-    public void registercourse2() {
+    public void registerCourse2() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
         Department department = new Department("Math");
         Student student = new Student("bingus dingus", Student.Gender.MALE, address, department);
         Course course = new Course("Evil math", department);
         boolean expResult = false;
         student.registerCourse(course);
-        boolean Result = student.registerCourse(course);
-        Assert.assertEquals(expResult, Result);
+        boolean result = student.registerCourse(course);
+        Assert.assertEquals(expResult, result);
     }
 
     @Test
-    public void registercourse3() {
+    public void registerCourse3() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
         Department department = new Department("Math");
         Student student = new Student("bingus dingus", Student.Gender.MALE, address, department);
         Course course = new Course("Evil math", department);
         Course course2 = new Course("SUPER Evil math", department);
         boolean expResult = true;
-        boolean Result = student.registerCourse(course);
-        boolean Result2 = student.registerCourse(course2);
-        Assert.assertEquals(expResult, (Result && Result2));
+        boolean result = student.registerCourse(course);
+        boolean result2 = student.registerCourse(course2);
+        Assert.assertEquals(expResult, (result && result2));
     }
 
     @Test
-    public void registercourse4() {
+    public void registerCourse4() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
         Department department = new Department("Math");
         Student student = new Student("bingus dingus", Student.Gender.MALE, address, department);
@@ -60,8 +60,8 @@ public class StudentTest {
         boolean expResult = true;
         student2.registerCourse(course);
         student3.registerCourse(course);
-        boolean Result = student.registerCourse(course);
-        Assert.assertEquals(expResult, Result);
+        boolean result = student.registerCourse(course);
+        Assert.assertEquals(expResult, result);
     }
 
     /*
@@ -73,30 +73,30 @@ public class StudentTest {
     case 4: student drops a course, then registers in it again and returns true (stu1, course1, course1)
      */
     @Test
-    public void dropcourse1() {
+    public void dropCourse1() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
         Department department = new Department("Math");
         Student student = new Student("bingus dingus", Student.Gender.MALE, address, department);
         Course course = new Course("Evil math", department);
         student.registerCourse(course);
         boolean expResult = true;
-        boolean Result = student.dropCourse(course);
-        Assert.assertEquals(expResult, Result);
+        boolean result = student.dropCourse(course);
+        Assert.assertEquals(expResult, result);
     }
 
     @Test
-    public void dropcourse2() {
+    public void dropCourse2() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
         Department department = new Department("Math");
         Student student = new Student("bingus dingus", Student.Gender.MALE, address, department);
         Course course = new Course("Evil math", department);
         boolean expResult = false;
-        boolean Result = student.dropCourse(course);
-        Assert.assertEquals(expResult, Result);
+        boolean result = student.dropCourse(course);
+        Assert.assertEquals(expResult, result);
     }
 
     @Test
-    public void dropcourse3() {
+    public void dropCourse3() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
         Department department = new Department("Math");
         Student student = new Student("bingus dingus", Student.Gender.MALE, address, department);
@@ -107,12 +107,12 @@ public class StudentTest {
         student2.registerCourse(course);
         student3.registerCourse(course);
         boolean expResult = true;
-        boolean Result = student2.dropCourse(course);
-        Assert.assertEquals(expResult, Result);
+        boolean result = student2.dropCourse(course);
+        Assert.assertEquals(expResult, result);
     }
 
     @Test
-    public void dropcourse4() {
+    public void dropCourse4() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
         Department department = new Department("Math");
         Student student = new Student("bingus dingus", Student.Gender.MALE, address, department);
@@ -120,8 +120,8 @@ public class StudentTest {
         student.registerCourse(course);
         student.dropCourse(course);
         boolean expResult = true;
-        boolean Result = student.registerCourse(course);
-        Assert.assertEquals(expResult, Result);
+        boolean result = student.registerCourse(course);
+        Assert.assertEquals(expResult, result);
     }
 
     /*
@@ -142,8 +142,8 @@ public class StudentTest {
                 ", studentName='" + "Bingus Dingus" + '\'' +
                 ", department=" + department.getDepartmentName() +
                 '}';;
-        String Result = student.toSimplifiedString();
-        Assert.assertEquals(expResult, Result);
+        String result = student.toSimplifiedString();
+        Assert.assertEquals(expResult, result);
     }
 
     @Test
@@ -157,8 +157,8 @@ public class StudentTest {
                 ", studentName='" + "Bingus Dingus" + '\'' +
                 ", department=" + department.getDepartmentName() +
                 '}';;
-        String Result = student.toSimplifiedString();
-        Assert.assertEquals(expResult, Result);
+        String result = student.toSimplifiedString();
+        Assert.assertEquals(expResult, result);
     }
 
     @Test
@@ -173,8 +173,8 @@ public class StudentTest {
                 ", studentName='" + "Bingus Dingus" + '\'' +
                 ", department=" + department.getDepartmentName() +
                 '}';;
-        String Result = student.toSimplifiedString();
-        Assert.assertEquals(expResult, Result);
+        String result = student.toSimplifiedString();
+        Assert.assertEquals(expResult, result);
     }
 
     @Test
@@ -188,8 +188,8 @@ public class StudentTest {
                 ", studentName='" + "Bingus Dingus" + '\'' +
                 ", department=" + department.getDepartmentName() +
                 '}';;
-        String Result = student.toSimplifiedString();
-        Assert.assertEquals(expResult, Result);
+        String result = student.toSimplifiedString();
+        Assert.assertEquals(expResult, result);
     }
 
     /*
@@ -214,8 +214,8 @@ public class StudentTest {
                 ", department=" + student.getDepartment().getDepartmentName() +
                 ", registeredCourses=" + "[" + course.getCourseId() + ", " + course.getCourseName() + ", " + course.getDepartment().toString() + "]" +
                 '}';
-        String Result = student.toString();
-        Assert.assertEquals(expResult, Result);
+        String result = student.toString();
+        Assert.assertEquals(expResult, result);
     }
 
     @Test
@@ -232,8 +232,8 @@ public class StudentTest {
                 ", department=" + student.getDepartment().getDepartmentName() +
                 ", registeredCourses=" + "[]" +
                 '}';
-        String Result = student.toString();
-        Assert.assertEquals(expResult, Result);
+        String result = student.toString();
+        Assert.assertEquals(expResult, result);
     }
 
     @Test
@@ -253,8 +253,8 @@ public class StudentTest {
                 ", department=" + student.getDepartment().getDepartmentName() +
                 ", registeredCourses=" + "[" + course.getCourseId() + ", " + course.getCourseName() + ", " + course.getDepartment().toString() + ", " + course2.getCourseId() + ", " + course2.getCourseName() + ", " + course2.getDepartment().toString() + "]" +
                 '}';
-        String Result = student.toString();
-        Assert.assertEquals(expResult, Result);
+        String result = student.toString();
+        Assert.assertEquals(expResult, result);
     }
 
     @Test
@@ -272,7 +272,7 @@ public class StudentTest {
                 ", department=" + student.getDepartment().getDepartmentName() +
                 ", registeredCourses=" + "[" + course.getCourseId() + ", " + course.getCourseName() + ", " + course.getDepartment().toString() + "]" +
                 '}';
-        String Result = student.toString();
-        Assert.assertEquals(expResult, Result);
+        String result = student.toString();
+        Assert.assertEquals(expResult, result);
     }
 }

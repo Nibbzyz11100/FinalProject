@@ -36,8 +36,8 @@ public class AssignmentTest {
         scores.set(1, 90);
         scores.set(2, 100);
         double expResult = 90;
-        double Result = assignment.calcAssignmentAvg();
-        Assert.assertEquals(expResult, Result, 0);
+        double result = assignment.calcAssignmentAvg();
+        Assert.assertEquals(expResult, result, 0);
     }
 
     @Test
@@ -57,8 +57,8 @@ public class AssignmentTest {
         scores.set(0, 85);
         scores.set(1, 86);
         double expResult = 85.5;
-        double Result = assignment.calcAssignmentAvg();
-        Assert.assertEquals(expResult, Result, 0);
+        double result = assignment.calcAssignmentAvg();
+        Assert.assertEquals(expResult, result, 0);
     }
 
     @Test
@@ -74,8 +74,8 @@ public class AssignmentTest {
         ArrayList<Integer> scores = course.getAssignments().getFirst().getScores();
         scores.set(0, 75);
         double expResult = 75;
-        double Result = scores.getFirst();
-        Assert.assertEquals(expResult, Result, 0);
+        double result = scores.getFirst();
+        Assert.assertEquals(expResult, result, 0);
     }
 
     @Test
@@ -98,8 +98,8 @@ public class AssignmentTest {
         scores.set(1, 0);
         scores.set(2, 0);
         double expResult = 0;
-        double Result = assignment.calcAssignmentAvg();
-        Assert.assertEquals(expResult, Result, 0);
+        double result = assignment.calcAssignmentAvg();
+        Assert.assertEquals(expResult, result, 0);
     }
 
     @Test
@@ -111,8 +111,8 @@ public class AssignmentTest {
         Assignment assignment = course.getAssignments().getFirst();
 
         double expResult = Double.NaN;
-        double Result = assignment.calcAssignmentAvg();
-        Assert.assertEquals(expResult, Result, 0);
+        double result = assignment.calcAssignmentAvg();
+        Assert.assertEquals(expResult, result, 0);
     }
 
     /*
