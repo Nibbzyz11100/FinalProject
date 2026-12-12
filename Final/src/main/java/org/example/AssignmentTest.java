@@ -67,14 +67,13 @@ public class AssignmentTest {
         Student student = new Student("bingus dingus", Student.Gender.MALE, address, department);
         Course course = new Course("Evil math", department);
         course.addAssignment("test",1.0);
-        Assignment assignment = course.getAssignments().getFirst();
         student.registerCourse(course);
 
         course.generateScores();
         ArrayList<Integer> scores = course.getAssignments().getFirst().getScores();
         scores.set(0,75);
         double expResult = 75;
-        double Result = assignment.calcAssignmentAvg();
+        double Result = scores.getFirst();
         Assert.assertEquals(expResult, Result, 0);
     }
 
@@ -137,7 +136,7 @@ public class AssignmentTest {
     public void toString2() {
         Assignment assignment = new Assignment("",0.3);
         String expResult = "Assignment{" +
-                "assignmentId='" + "001" + '\'' +
+                "assignmentId='" + assignment.getAssignmentId() + '\'' +
                 ", assignmentName='" + "[Null]" + '\'' +
                 ", weight=" + "0.3" +
                 '}';

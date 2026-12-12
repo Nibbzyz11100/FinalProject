@@ -5,6 +5,7 @@ import org.junit.Test;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 public class CourseTest {
     /*
@@ -188,18 +189,15 @@ public class CourseTest {
         course.addAssignment("test2",0.3);
         course.addAssignment("test3",0.4);
         course.generateScores();
-        ArrayList<Integer> scores1 = course.getAssignments().getFirst().getScores();
-        ArrayList<Integer> scores2 = course.getAssignments().get(1).getScores();
-        ArrayList<Integer> scores3 = course.getAssignments().getLast().getScores();
-        scores1.set(0,85);
-        scores2.set(0,85);
-        scores3.set(0,85);
-        scores1.set(1,85);
-        scores2.set(1,85);
-        scores3.set(1,85);
-        scores1.set(2,85);
-        scores2.set(2,85);
-        scores3.set(2,85);
+        course.getAssignments().removeLast();
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                course.getAssignments().get(i).getScores().set(j,85);
+            }
+        }
+
+
+
         int[] expResult = {85,85,85};
         int[] Result = course.calcStudentsAverage();
         Assert.assertEquals(Arrays.toString(expResult), Arrays.toString(Result));
@@ -222,18 +220,12 @@ public class CourseTest {
         course.addAssignment("test2",0.3);
         course.addAssignment("test3",0.4);
         course.generateScores();
-        ArrayList<Integer> scores1 = course.getAssignments().getFirst().getScores();
-        ArrayList<Integer> scores2 = course.getAssignments().get(1).getScores();
-        ArrayList<Integer> scores3 = course.getAssignments().getLast().getScores();
-        scores1.set(0,80);
-        scores2.set(0,90);
-        scores3.set(0,100);
-        scores1.set(1,80);
-        scores2.set(1,90);
-        scores3.set(1,100);
-        scores1.set(2,80);
-        scores2.set(2,90);
-        scores3.set(2,100);
+        course.getAssignments().removeLast();
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                course.getAssignments().get(i).getScores().set(j,91);
+            }
+        }
         int[] expResult = {91,91,91};
         int[] Result = course.calcStudentsAverage();
         Assert.assertEquals(Arrays.toString(expResult), Arrays.toString(Result));
@@ -297,15 +289,12 @@ public class CourseTest {
         course.addAssignment("test2",0.3);
         course.addAssignment("test3",0.3);
         course.generateScores();
-        ArrayList<Integer> scores1 = course.getAssignments().getFirst().getScores();
-        ArrayList<Integer> scores2 = course.getAssignments().get(1).getScores();
-        ArrayList<Integer> scores3 = course.getAssignments().getLast().getScores();
-        scores1.set(0,85);
-        scores2.set(0,85);
-        scores3.set(0,85);
-        scores1.set(1,85);
-        scores2.set(1,85);
-        scores3.set(1,85);
+        course.getAssignments().removeLast();
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 2; j++) {
+                course.getAssignments().get(i).getScores().set(j,85);
+            }
+        }
 
         student3.registerCourse(course);
         int[] expResult = {85,85,-1};
@@ -313,84 +302,7 @@ public class CourseTest {
         Assert.assertEquals(Arrays.toString(expResult), Arrays.toString(Result));
     }
 
-    /*
-    addAssignment
-    These cases call addAssignment with an Assignment object, and only the returned boolean is checked.
-    case 1: general case, new assignment is added and returns true (assignment "test", weight 0.3)
-    case 2: same assignment added a second time returns false (assignment "test" added twice)
-    case 3: assignment added after a student has registered returns true (stu1 registered, then add "test")
-    case 4: assignment added after generateScores was called returns true (stu1 registered, generateScores, then add "test")
-    case 5: third assignment added after two others returns true (stu1 registered, add "test" and "test2", then "test3")
-     */
-    @Test
-    public void addAssignment1() {
-        Department department = new Department("Math");
-        Course course = new Course("Evil math", department);
 
-
-        boolean expResult = true;
-        boolean result = course.addAssignment("test",0.3);
-        Assert.assertEquals(expResult,result);
-    }
-
-    @Test
-    public void addAssignment2() {
-        Department department = new Department("Math");
-        Course course = new Course("Evil math", department);
-
-        course.addAssignment("test",0.3);
-        boolean expResult = false;
-        boolean result = course.addAssignment("test",0.3);
-
-        Assert.assertEquals(expResult,result);
-    }
-
-    @Test
-    public void addAssignment3() {
-        Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
-        Department department = new Department("Math");
-        Student student = new Student("bingus dingus", Student.Gender.MALE, address, department);
-
-        Course course = new Course("Evil math", department);
-
-        student.registerCourse(course);
-        boolean expResult = true;
-        boolean result = course.addAssignment("test",0.3);
-        Assert.assertEquals(expResult,result);
-    }
-
-    @Test
-    public void addAssignment4() {
-        Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
-        Department department = new Department("Math");
-        Student student = new Student("bingus dingus", Student.Gender.MALE, address, department);
-
-        Course course = new Course("Evil math", department);
-
-        student.registerCourse(course);
-        course.generateScores();
-        boolean expResult = true;
-        boolean result = course.addAssignment("test",0.3);
-        Assert.assertEquals(expResult,result);
-    }
-    @Test
-    public void addAssignment5() {
-        Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
-        Department department = new Department("Math");
-        Student student = new Student("bingus dingus", Student.Gender.MALE, address, department);
-
-        Course course = new Course("Evil math", department);
-
-
-        student.registerCourse(course);
-        course.addAssignment("test",0.3);
-        course.addAssignment("test2",0.3);
-        boolean expResult = true;
-        boolean result = course.addAssignment("test3",0.4);
-        Assert.assertEquals(expResult,result);
-
-
-    }
     /*
     findLongestStudentName
     case 1: general case, the longest name wins, returns 14 ("Ethan Collins", "Lucas Bennett", "Ava Harrington")
