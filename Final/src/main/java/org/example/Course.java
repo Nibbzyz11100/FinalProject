@@ -163,10 +163,9 @@ public class Course {
 
         if (scorefull) {
             System.out.printf("Course:%s(%s)\n", courseName, courseId);
-            int i = assignments.size();
+            int i = (assignments.size() == 1)? 2 : assignments.size();
             while (assignments.get(i - 2).getAssignmentName().equalsIgnoreCase("Final Score")) {
                 --i;
-                System.out.println("hi");
                 assignments.removeLast();
             }
 
