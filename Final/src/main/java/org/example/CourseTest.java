@@ -5,7 +5,6 @@ import org.junit.Test;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 
 public class CourseTest {
     /*
@@ -97,7 +96,6 @@ public class CourseTest {
 
     /*
     registerStudent
-    Only the returned boolean is checked in these cases.
     case 1: general case, new student on a course with no assignments returns true (course, stu1)
     case 2: same student registered a second time returns false (course, stu1, stu1)
     case 3: new student on a course with 3 assignments returns true (course with 3 assignments, stu1)
@@ -170,12 +168,11 @@ public class CourseTest {
 
     /*
     calcStudentsAverage
-    Scores are first generated through the course, then overwritten with the listed values.
     case 1: general case, every score is 85 and the average stays 85 (3 students, weights 0.3, 0.3, 0.4)
-    case 2: a different score per assignment, same for every student (scores 80, 90, 100, weights 0.3, 0.3, 0.4)
+    case 2: every score is 91 and the average stays 91 (3 students, weights 0.3, 0.3, 0.4)
     case 3: two students, averages come back in registration order (stu1 all 100, stu2 all 50, weights 0.5, 0.5)
     case 4: course with no students gives an empty array ([])
-    case 5: student who registers after the scores exist gets a placeholder 0 and averages 0 (stu1 and stu2 all 85, stu3 registered later)
+    case 5: student who registers after the scores exist has null scores and gets -1 (stu1 and stu2 all 85, stu3 registered later)
      */
     @Test
     public void calcStudentAvg1() {
@@ -364,7 +361,7 @@ public class CourseTest {
     findLongestAssignmentName
     case 1: general case, the longest name wins, returns 20 ("quiz", "midterm exam", "final project report")
     case 2: course with no assignments returns the minimum, 11 ([])
-    case 3: every name is shorter than "Final Score", so the minimum is returned, 11 ("a", "bb")
+    case 3: every name is shorter than "Final Score", so the minimum is returned, 11 ("quiz1", "quiz2", "quiz3")
     case 4: one name just over the minimum, returns 12 ("midterm exam")
      */
     @Test
