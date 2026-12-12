@@ -1,7 +1,9 @@
 package org.example;
+
 import junit.framework.TestCase;
 import org.junit.Assert;
 import org.junit.Test;
+
 public class DepartmentTest {
     /*
     isDepartmentNameValid
@@ -17,35 +19,38 @@ public class DepartmentTest {
         String input = "Computer Science";
         boolean expResult = true;
         boolean result = Department.isDepartmentNameValid(input);
-        Assert.assertEquals(expResult,result);
+        Assert.assertEquals(expResult, result);
     }
+
     @Test
     public void isDepartmentNameValid2() {
         String input = "Math101";
         boolean expResult = false;
         boolean result = Department.isDepartmentNameValid(input);
-        Assert.assertEquals(expResult,result);
+        Assert.assertEquals(expResult, result);
     }
+
     @Test
     public void isDepartmentNameValid3() {
         String input = "Art-History";
         boolean expResult = false;
         boolean result = Department.isDepartmentNameValid(input);
-        Assert.assertEquals(expResult,result);
+        Assert.assertEquals(expResult, result);
     }
+
     @Test
     public void isDepartmentNameValid4() {
         String input = "";
         boolean expResult = false;
         boolean result = Department.isDepartmentNameValid(input);
-        Assert.assertEquals(expResult,result);
+        Assert.assertEquals(expResult, result);
     }
+
     @Test
     public void isDepartmentNameValid5() {
         String input = "     ";
         boolean expResult = false;
         boolean result = Department.isDepartmentNameValid(input);
-        Assert.assertEquals(expResult,result);
+        Assert.assertEquals(expResult, result);
     }
-
 }

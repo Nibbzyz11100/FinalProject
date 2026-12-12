@@ -12,7 +12,6 @@ import java.util.Arrays;
 @Setter
 @EqualsAndHashCode
 public class Course {
-
     private String courseName;
     private double credits;
     private Department department;
@@ -21,9 +20,8 @@ public class Course {
     private static int nextId = 0;
     private String courseId;
 
-
     public Course(String courseName, Department department) {
-        this.courseName = courseName;
+        this.courseName = Util.toTitleCase(courseName);
         this.credits = 0;
         this.department = department;
         this.assignments = new ArrayList<>();
@@ -76,14 +74,13 @@ public class Course {
 
             for (Assignment assignment : assignments) {
                 double weight = assignment.getWeight();
-                if (assignment.getScores().toArray()[i] == null){
+                if (assignment.getScores().toArray()[i] == null) {
                     sum = -1;
-                }
-                else{
+                } else {
                     sum = (sum + (Integer.parseInt(assignment.getScores().toArray()[i].toString()) * weight));
                 }
-             }
-            averages[i] = (int)sum;
+            }
+            averages[i] = (int) sum;
         }
         return averages;
     }
@@ -92,16 +89,13 @@ public class Course {
      * Generates one random score for each student in each assignment of this course.
      */
     void generateScores() {
-
         for (Assignment assignment : assignments) {
             for (Student student : registeredStudents) {
                 assignment.generateRandomScore();
             }
-
         }
         int[] avgs = calcStudentsAverage();
         this.addAssignment("Final Score", 0);
-        System.out.println(this.getAssignments().getLast().getScores());
         for (int i = 0; i < avgs.length; i++) {
             this.getAssignments().getLast().getScores().add(i, avgs[i]);
         }
@@ -143,13 +137,12 @@ public class Course {
     boolean addAssignment(String assignmentName, double weight) {
         Assignment assignment = new Assignment(Util.toTitleCase(assignmentName), weight);
         for (Assignment assignment1 : assignments) {
-            if (assignment.equals(assignment1)){
-                return false;
+            if (assignment.equals(assignment1)) {
+                return true;
             }
         }
         assignments.add(assignment);
         return true;
-
     }
 
     /**
@@ -178,7 +171,6 @@ public class Course {
             int studentIndex = registeredStudents.indexOf(student);
             System.out.printf("%s", student.getStudentName());
             for (Assignment assignment : assignments) {
-
                 int columnWidth;
                 if (assignments.indexOf(assignment) == 0) {
                     columnWidth = findLongestAssignmentName() + findLongestStudentName() - student.getStudentName().length();
@@ -186,18 +178,14 @@ public class Course {
                     columnWidth = findLongestAssignmentName();
                 }
 
-
                 String scoreFormat = "%" + (columnWidth) + "s ";
-
                 System.out.printf(scoreFormat, assignment.getScores().get(studentIndex));
-
             }
             System.out.printf("\n");
         }
         System.out.printf("Average");
         int averageColumnWidth;
         for (Assignment assignment : assignments) {
-
             if (assignments.indexOf(assignment) == 0) {
                 averageColumnWidth = findLongestAssignmentName() + findLongestStudentName() - "average".length();
             } else {
@@ -209,9 +197,6 @@ public class Course {
             }
         }
         System.out.printf("\n");
-
-
-
     }
 
     /**
@@ -228,12 +213,10 @@ public class Course {
                 '}';
     }
 
-
-
     @Override
     public String toString() {
         ArrayList<String> studentSummaries = new ArrayList<>();
-        for(Student student: registeredStudents) {
+        for (Student student : registeredStudents) {
             studentSummaries.add(student.toSimplifiedString());
         }
 

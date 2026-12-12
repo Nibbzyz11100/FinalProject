@@ -17,8 +17,8 @@ public class Assignment {
     private static int nextId = 0;
 
     public Assignment(String assignmentName, double weight) {
-        this.assignmentId = String.format("%03d",++ nextId);
-        this.assignmentName = (assignmentName.isEmpty())? "[Null]": assignmentName;
+        this.assignmentId = String.format("%03d", ++nextId);
+        this.assignmentName = (assignmentName.isEmpty()) ? "[Null]" : assignmentName;
         this.weight = weight;
         this.scores = new ArrayList<>();
     }
@@ -38,9 +38,7 @@ public class Assignment {
             case 5, 6, 7, 8 -> random.nextInt(80, 90);
             case 9, 10 -> random.nextInt(90, 101);
             default -> 0;
-
         });
-
     }
 
     /**
@@ -51,18 +49,16 @@ public class Assignment {
     public double calcAssignmentAvg() {
         double sum = 0;
         int size = scores.size();
-        for (Integer score: scores) {
+        for (Integer score : scores) {
             if (score == null) {
                 size--;
-            }
-            else{
+            } else {
                 sum += score;
             }
         }
 
-        return sum/size;
+        return sum / size;
     }
-
 
     @Override
     public String toString() {
@@ -79,5 +75,4 @@ public class Assignment {
         Assignment that = (Assignment) o;
         return Double.compare(weight, that.weight) == 0 && Objects.equals(assignmentName, that.assignmentName) && Objects.equals(scores, that.scores);
     }
-
 }

@@ -21,44 +21,47 @@ public class CourseTest {
     public void isAssignmentWeightValid1() {
         Department department = new Department("Math");
         Course course = new Course("Math", department);
-        course.addAssignment("1",0.3);
-        course.addAssignment("2",0.3);
-        course.addAssignment("3",0.4);
+        course.addAssignment("1", 0.3);
+        course.addAssignment("2", 0.3);
+        course.addAssignment("3", 0.4);
         boolean expResult = true;
         boolean result = course.isAssignmentWeightValid();
-        Assert.assertEquals(expResult,result);
+        Assert.assertEquals(expResult, result);
     }
+
     @Test
     public void isAssignmentWeightValid2() {
         Department department = new Department("Math");
         Course course = new Course("Math", department);
 
-        course.addAssignment("1",0.7);
-        course.addAssignment("2",0.2);
-        course.addAssignment("3",0.1);
+        course.addAssignment("1", 0.7);
+        course.addAssignment("2", 0.2);
+        course.addAssignment("3", 0.1);
 
         boolean expResult = true;
         boolean result = course.isAssignmentWeightValid();
-        Assert.assertEquals(expResult,result);
+        Assert.assertEquals(expResult, result);
     }
+
     @Test
     public void isAssignmentWeightValid3() {
         Department department = new Department("Math");
         Course course = new Course("Math", department);
-        course.addAssignment("1",0.1);
-        course.addAssignment("2",0.1);
-        course.addAssignment("3",0.1);
-        course.addAssignment("4",0.1);
-        course.addAssignment("5",0.1);
-        course.addAssignment("6",0.1);
-        course.addAssignment("7",0.1);
-        course.addAssignment("8",0.1);
-        course.addAssignment("9",0.1);
-        course.addAssignment("0",0.1);
+        course.addAssignment("1", 0.1);
+        course.addAssignment("2", 0.1);
+        course.addAssignment("3", 0.1);
+        course.addAssignment("4", 0.1);
+        course.addAssignment("5", 0.1);
+        course.addAssignment("6", 0.1);
+        course.addAssignment("7", 0.1);
+        course.addAssignment("8", 0.1);
+        course.addAssignment("9", 0.1);
+        course.addAssignment("0", 0.1);
         boolean expResult = true;
         boolean result = course.isAssignmentWeightValid();
-        Assert.assertEquals(expResult,result);
+        Assert.assertEquals(expResult, result);
     }
+
     @Test
     public void isAssignmentWeightValid4() {
         Department department = new Department("Math");
@@ -66,28 +69,30 @@ public class CourseTest {
 
         boolean expResult = false;
         boolean result = course.isAssignmentWeightValid();
-        Assert.assertEquals(expResult,result);
+        Assert.assertEquals(expResult, result);
     }
+
     @Test
     public void isAssignmentWeightValid5() {
         Department department = new Department("Math");
         Course course = new Course("Math", department);
-        course.addAssignment("1",0.3);
-        course.addAssignment("2",0.3);
-        course.addAssignment("3",0.3);
+        course.addAssignment("1", 0.3);
+        course.addAssignment("2", 0.3);
+        course.addAssignment("3", 0.3);
         boolean expResult = false;
         boolean result = course.isAssignmentWeightValid();
-        Assert.assertEquals(expResult,result);
+        Assert.assertEquals(expResult, result);
     }
+
     @Test
     public void isAssignmentWeightValid6() {
         Department department = new Department("Math");
         Course course = new Course("Math", department);
-        course.addAssignment("1",0.6);
-        course.addAssignment("2",0.6);
+        course.addAssignment("1", 0.6);
+        course.addAssignment("2", 0.6);
         boolean expResult = false;
         boolean result = course.isAssignmentWeightValid();
-        Assert.assertEquals(expResult,result);
+        Assert.assertEquals(expResult, result);
     }
 
     /*
@@ -109,8 +114,8 @@ public class CourseTest {
         boolean expResult = true;
         boolean Result = course.registerStudent(student);
         Assert.assertEquals(expResult, Result);
-
     }
+
     @Test
     public void registerStudent2() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
@@ -121,23 +126,23 @@ public class CourseTest {
         boolean expResult = false;
         boolean Result = course.registerStudent(student);
         Assert.assertEquals(expResult, Result);
-
     }
+
     @Test
     public void registerStudent3() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
         Department department = new Department("Math");
         Student student = new Student("bingus dingus", Student.Gender.MALE, address, department);
         Course course = new Course("Evil math", department);
-        course.addAssignment("test",1);
-        course.addAssignment("test2",1);
-        course.addAssignment("test3",1);
+        course.addAssignment("test", 1);
+        course.addAssignment("test2", 1);
+        course.addAssignment("test3", 1);
 
         boolean expResult = true;
         boolean Result = course.registerStudent(student);
         Assert.assertEquals(expResult, Result);
-
     }
+
     @Test
     public void registerStudent4() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
@@ -148,8 +153,8 @@ public class CourseTest {
         boolean expResult = false;
         boolean Result = course.registerStudent(student);
         Assert.assertEquals(expResult, Result);
-
     }
+
     @Test
     public void registerStudent5() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
@@ -161,8 +166,8 @@ public class CourseTest {
         boolean expResult = true;
         boolean Result = course.registerStudent(student);
         Assert.assertEquals(expResult, Result);
-
     }
+
     /*
     calcStudentsAverage
     Scores are first generated through the course, then overwritten with the listed values.
@@ -172,7 +177,6 @@ public class CourseTest {
     case 4: course with no students gives an empty array ([])
     case 5: student who registers after the scores exist gets a placeholder 0 and averages 0 (stu1 and stu2 all 85, stu3 registered later)
      */
-
     @Test
     public void calcStudentAvg1() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
@@ -185,20 +189,18 @@ public class CourseTest {
         student.registerCourse(course);
         student2.registerCourse(course);
         student3.registerCourse(course);
-        course.addAssignment("test",0.3);
-        course.addAssignment("test2",0.3);
-        course.addAssignment("test3",0.4);
+        course.addAssignment("test", 0.3);
+        course.addAssignment("test2", 0.3);
+        course.addAssignment("test3", 0.4);
         course.generateScores();
         course.getAssignments().removeLast();
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
-                course.getAssignments().get(i).getScores().set(j,85);
+                course.getAssignments().get(i).getScores().set(j, 85);
             }
         }
 
-
-
-        int[] expResult = {85,85,85};
+        int[] expResult = {85, 85, 85};
         int[] Result = course.calcStudentsAverage();
         Assert.assertEquals(Arrays.toString(expResult), Arrays.toString(Result));
     }
@@ -212,21 +214,20 @@ public class CourseTest {
         Student student3 = new Student("emploice muswushhens", Student.Gender.MALE, address, department);
         Course course = new Course("Evil math", department);
 
-
         student.registerCourse(course);
         student2.registerCourse(course);
         student3.registerCourse(course);
-        course.addAssignment("test",0.3);
-        course.addAssignment("test2",0.3);
-        course.addAssignment("test3",0.4);
+        course.addAssignment("test", 0.3);
+        course.addAssignment("test2", 0.3);
+        course.addAssignment("test3", 0.4);
         course.generateScores();
         course.getAssignments().removeLast();
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
-                course.getAssignments().get(i).getScores().set(j,91);
+                course.getAssignments().get(i).getScores().set(j, 91);
             }
         }
-        int[] expResult = {91,91,91};
+        int[] expResult = {91, 91, 91};
         int[] Result = course.calcStudentsAverage();
         Assert.assertEquals(Arrays.toString(expResult), Arrays.toString(Result));
     }
@@ -241,16 +242,16 @@ public class CourseTest {
 
         student.registerCourse(course);
         student2.registerCourse(course);
-        course.addAssignment("test",0.5);
-        course.addAssignment("test2",0.5);
+        course.addAssignment("test", 0.5);
+        course.addAssignment("test2", 0.5);
         course.generateScores();
         ArrayList<Integer> scores1 = course.getAssignments().getFirst().getScores();
         ArrayList<Integer> scores2 = course.getAssignments().get(1).getScores();
-        scores1.set(0,100);
-        scores2.set(0,100);
-        scores1.set(1,50);
-        scores2.set(1,50);
-        int[] expResult = {100,50};
+        scores1.set(0, 100);
+        scores2.set(0, 100);
+        scores1.set(1, 50);
+        scores2.set(1, 50);
+        int[] expResult = {100, 50};
         int[] Result = course.calcStudentsAverage();
         Assert.assertEquals(Arrays.toString(expResult), Arrays.toString(Result));
     }
@@ -260,12 +261,10 @@ public class CourseTest {
         Department department = new Department("Math");
         Course course = new Course("Evil math", department);
 
-
-        course.addAssignment("test1",0.3);
-        course.addAssignment("test2",0.3);
-        course.addAssignment("test3",0.4);
+        course.addAssignment("test1", 0.3);
+        course.addAssignment("test2", 0.3);
+        course.addAssignment("test3", 0.4);
         course.generateScores();
-
 
         int[] expResult = new int[0];
         int[] Result = course.calcStudentsAverage();
@@ -281,27 +280,25 @@ public class CourseTest {
         Student student3 = new Student("emploice muswushhens", Student.Gender.MALE, address, department);
         Course course = new Course("Evil math", department);
 
-
         student.registerCourse(course);
         student2.registerCourse(course);
 
-        course.addAssignment("test1",0.4);
-        course.addAssignment("test2",0.3);
-        course.addAssignment("test3",0.3);
+        course.addAssignment("test1", 0.4);
+        course.addAssignment("test2", 0.3);
+        course.addAssignment("test3", 0.3);
         course.generateScores();
         course.getAssignments().removeLast();
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 2; j++) {
-                course.getAssignments().get(i).getScores().set(j,85);
+                course.getAssignments().get(i).getScores().set(j, 85);
             }
         }
 
         student3.registerCourse(course);
-        int[] expResult = {85,85,-1};
+        int[] expResult = {85, 85, -1};
         int[] Result = course.calcStudentsAverage();
         Assert.assertEquals(Arrays.toString(expResult), Arrays.toString(Result));
     }
-
 
     /*
     findLongestStudentName
@@ -325,6 +322,7 @@ public class CourseTest {
         int result = course.findLongestStudentName();
         Assert.assertEquals(expResult, result);
     }
+
     @Test
     public void findLongestStudentName2() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
@@ -335,6 +333,7 @@ public class CourseTest {
         int result = course.findLongestStudentName();
         Assert.assertEquals(expResult, result);
     }
+
     @Test
     public void findLongestStudentName3() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
@@ -348,6 +347,7 @@ public class CourseTest {
         int result = course.findLongestStudentName();
         Assert.assertEquals(expResult, result);
     }
+
     @Test
     public void findLongestStudentName4() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
@@ -359,6 +359,7 @@ public class CourseTest {
         int result = course.findLongestStudentName();
         Assert.assertEquals(expResult, result);
     }
+
     /*
     findLongestAssignmentName
     case 1: general case, the longest name wins, returns 20 ("quiz", "midterm exam", "final project report")
@@ -377,6 +378,7 @@ public class CourseTest {
         int result = course.findLongestAssignmentName();
         Assert.assertEquals(expResult, result);
     }
+
     @Test
     public void findLongestAssignmentName2() {
         Department department = new Department("Math");
@@ -386,6 +388,7 @@ public class CourseTest {
         int result = course.findLongestAssignmentName();
         Assert.assertEquals(expResult, result);
     }
+
     @Test
     public void findLongestAssignmentName3() {
         Department department = new Department("Math");
@@ -397,6 +400,7 @@ public class CourseTest {
         int result = course.findLongestAssignmentName();
         Assert.assertEquals(expResult, result);
     }
+
     @Test
     public void findLongestAssignmentName4() {
         Department department = new Department("Math");

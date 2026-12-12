@@ -9,11 +9,10 @@ import java.util.Locale;
 import java.util.Objects;
 
 @Getter
-
 @ToString
 @EqualsAndHashCode
 public class Address {
-    enum Province {NB, NS, PEI, NL, QC, ON, MB, SK, AB, BC};//YK, NWT, NU aren't provinces but territories
+    enum Province {NB, NS, PEI, NL, QC, ON, MB, SK, AB, BC}; //YK, NWT, NU aren't provinces but territories
     @Setter
     private int streetNo;
     @Setter
@@ -40,45 +39,37 @@ public class Address {
 
         boolean hasValidFormat = true;
         for (int i = 0; i < 6; i++) {
-            if (i % 2 == 0 ) {
-                if (!letters.contains(postalCode.toLowerCase().substring(i,i+1))) {
-                  return false;
+            if (i % 2 == 0) {
+                if (!letters.contains(postalCode.toLowerCase().substring(i, i + 1))) {
+                    return false;
                 }
-            }
-            else {
-                if (!digits.contains(postalCode.substring(i,i+1))) {
+            } else {
+                if (!digits.contains(postalCode.substring(i, i + 1))) {
                     return false;
                 }
             }
         }
 
-
         return (hasValidFormat);
     }
 
-    public Address(int streetNo, String street, String city, Province province,String postalCode ) {
-
+    public Address(int streetNo, String street, String city, Province province, String postalCode) {
         if (isPostalCodeValid(postalCode)) {
             this.streetNo = streetNo;
             this.street = street;
             this.city = city;
             this.province = province;
             this.postalCode = postalCode.toUpperCase();
-         }
-        else {
+        } else {
             this.streetNo = 0;
             this.street = null;
             this.city = null;
             this.province = null;
             this.postalCode = null;
         }
-
     }
 
     public void setPostalCode(String postalCode) {
-        this.postalCode = isPostalCodeValid(postalCode)?postalCode.toUpperCase():null;
+        this.postalCode = isPostalCodeValid(postalCode) ? postalCode.toUpperCase() : null;
     }
-
-
-
 }

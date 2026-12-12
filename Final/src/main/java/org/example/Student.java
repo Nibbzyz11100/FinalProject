@@ -9,12 +9,11 @@ import util.Util;
 import java.util.ArrayList;
 import java.util.Objects;
 
-
 @Getter
 @EqualsAndHashCode
 public class Student {
 
-    enum Gender{MALE, FEMALE}
+    enum Gender {MALE, FEMALE}
 
     private String studentId;
     private static int nextId = 0;
@@ -33,22 +32,18 @@ public class Student {
      * @param course the course to register in
      * @return true if the registration succeeded, false if already registered
      */
-    public boolean registerCourse (Course course) {
-
+    public boolean registerCourse(Course course) {
         if (!this.registeredCourses.contains(course)) {
             this.registeredCourses.add(course);
             course.getRegisteredStudents().add(this);
 
-            for (Assignment assignment: course.getAssignments()) {
+            for (Assignment assignment : course.getAssignments()) {
                 assignment.getScores().add(null);
             }
             return true;
-
-        }
-        else {
+        } else {
             return false;
         }
-
     }
 
     /**
@@ -57,22 +52,18 @@ public class Student {
      * @param course the course to drop
      * @return true if the course was dropped, false if the student was not registered in it
      */
-    public boolean dropCourse (Course course) {
-
+    public boolean dropCourse(Course course) {
         if (this.registeredCourses.contains(course)) {
-
-            for (Assignment assignment: course.getAssignments()) {
+            for (Assignment assignment : course.getAssignments()) {
                 int studentIndex = course.getRegisteredStudents().indexOf(this);
                 assignment.getScores().remove(studentIndex);
             }
             this.registeredCourses.remove(course);
             course.getRegisteredStudents().remove(this);
             return true;
-        }
-        else {
+        } else {
             return false;
         }
-
     }
 
     public Student(String studentName, Gender gender, Address address, Department department) {
@@ -83,8 +74,6 @@ public class Student {
         this.registeredCourses = new ArrayList<>();
         this.studentId = String.format("S%06d", ++nextId);
     }
-
-
 
     /**
      * Converts the student to a short string with the ID, name and department name, as used by the course's toString.
@@ -99,12 +88,10 @@ public class Student {
                 '}';
     }
 
-
-
     @Override
     public String toString() {
         ArrayList<String> courseDetails = new ArrayList<>();
-        for(Course course: registeredCourses) {
+        for (Course course : registeredCourses) {
             courseDetails.add(course.getCourseId());
             courseDetails.add(course.getCourseName());
             courseDetails.add(course.getDepartment().toString());
@@ -114,7 +101,7 @@ public class Student {
                 ", studentName='" + studentName + '\'' +
                 ", gender=" + gender +
                 ", address=" + address +
-                ", department=" + department.getDepartmentName()+
+                ", department=" + department.getDepartmentName() +
                 ", registeredCourses=" + courseDetails +
                 '}';
     }

@@ -1,4 +1,5 @@
 package org.example;
+
 import junit.framework.TestCase;
 import org.junit.Assert;
 import org.junit.Test;
@@ -24,21 +25,21 @@ public class AssignmentTest {
         Student student3 = new Student("emploice muswushhens", Student.Gender.MALE, address, department);
         Course course = new Course("Evil math", department);
 
-
         student.registerCourse(course);
         student2.registerCourse(course);
         student3.registerCourse(course);
-        course.addAssignment("test",1.0);
+        course.addAssignment("test", 1.0);
         Assignment assignment = course.getAssignments().getFirst();
         course.generateScores();
         ArrayList<Integer> scores = course.getAssignments().getFirst().getScores();
-        scores.set(0,80);
-        scores.set(1,90);
-        scores.set(2,100);
+        scores.set(0, 80);
+        scores.set(1, 90);
+        scores.set(2, 100);
         double expResult = 90;
         double Result = assignment.calcAssignmentAvg();
         Assert.assertEquals(expResult, Result, 0);
     }
+
     @Test
     public void calcAssignmentAvg2() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
@@ -47,31 +48,31 @@ public class AssignmentTest {
         Student student2 = new Student("ladis washeroum", Student.Gender.MALE, address, department);
         Course course = new Course("Evil math", department);
 
-
         student.registerCourse(course);
         student2.registerCourse(course);
-        course.addAssignment("test",1.0);
+        course.addAssignment("test", 1.0);
         Assignment assignment = course.getAssignments().getFirst();
         course.generateScores();
         ArrayList<Integer> scores = course.getAssignments().getFirst().getScores();
-        scores.set(0,85);
-        scores.set(1,86);
+        scores.set(0, 85);
+        scores.set(1, 86);
         double expResult = 85.5;
         double Result = assignment.calcAssignmentAvg();
         Assert.assertEquals(expResult, Result, 0);
     }
+
     @Test
     public void calcAssignmentAvg3() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
         Department department = new Department("Math");
         Student student = new Student("bingus dingus", Student.Gender.MALE, address, department);
         Course course = new Course("Evil math", department);
-        course.addAssignment("test",1.0);
+        course.addAssignment("test", 1.0);
         student.registerCourse(course);
 
         course.generateScores();
         ArrayList<Integer> scores = course.getAssignments().getFirst().getScores();
-        scores.set(0,75);
+        scores.set(0, 75);
         double expResult = 75;
         double Result = scores.getFirst();
         Assert.assertEquals(expResult, Result, 0);
@@ -89,13 +90,13 @@ public class AssignmentTest {
         student.registerCourse(course);
         student2.registerCourse(course);
         student3.registerCourse(course);
-        course.addAssignment("test",1.0);
+        course.addAssignment("test", 1.0);
         Assignment assignment = course.getAssignments().getFirst();
         course.generateScores();
         ArrayList<Integer> scores = course.getAssignments().getFirst().getScores();
-        scores.set(0,0);
-        scores.set(1,0);
-        scores.set(2,0);
+        scores.set(0, 0);
+        scores.set(1, 0);
+        scores.set(2, 0);
         double expResult = 0;
         double Result = assignment.calcAssignmentAvg();
         Assert.assertEquals(expResult, Result, 0);
@@ -106,8 +107,7 @@ public class AssignmentTest {
         Department department = new Department("Math");
         Course course = new Course("Evil math", department);
 
-
-        course.addAssignment("test",1.0);
+        course.addAssignment("test", 1.0);
         Assignment assignment = course.getAssignments().getFirst();
 
         double expResult = Double.NaN;
@@ -123,29 +123,25 @@ public class AssignmentTest {
 
     @Test
     public void toString1() {
-        Assignment assignment = new Assignment("assignment",0.3);
+        Assignment assignment = new Assignment("assignment", 0.3);
         String expResult = "Assignment{" +
                 "assignmentId='" + "001" + '\'' +
                 ", assignmentName='" + "assignment" + '\'' +
                 ", weight=" + "0.3" +
                 '}';
         String result = assignment.toString();
-        Assert.assertEquals(expResult,result);
+        Assert.assertEquals(expResult, result);
     }
+
     @Test
     public void toString2() {
-        Assignment assignment = new Assignment("",0.3);
+        Assignment assignment = new Assignment("", 0.3);
         String expResult = "Assignment{" +
                 "assignmentId='" + assignment.getAssignmentId() + '\'' +
                 ", assignmentName='" + "[Null]" + '\'' +
                 ", weight=" + "0.3" +
                 '}';
         String result = assignment.toString();
-        Assert.assertEquals(expResult,result);
+        Assert.assertEquals(expResult, result);
     }
-
-
-
-
-
 }

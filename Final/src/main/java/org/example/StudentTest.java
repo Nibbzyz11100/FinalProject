@@ -1,7 +1,9 @@
 package org.example;
+
 import junit.framework.TestCase;
 import org.junit.Assert;
 import org.junit.Test;
+
 public class StudentTest {
     /*
     registerCourse
@@ -20,7 +22,6 @@ public class StudentTest {
         boolean expResult = true;
         boolean Result = student.registerCourse(course);
         Assert.assertEquals(expResult, Result);
-
     }
 
     @Test
@@ -33,7 +34,6 @@ public class StudentTest {
         student.registerCourse(course);
         boolean Result = student.registerCourse(course);
         Assert.assertEquals(expResult, Result);
-
     }
 
     @Test
@@ -47,7 +47,6 @@ public class StudentTest {
         boolean Result = student.registerCourse(course);
         boolean Result2 = student.registerCourse(course2);
         Assert.assertEquals(expResult, (Result && Result2));
-
     }
 
     @Test
@@ -63,7 +62,6 @@ public class StudentTest {
         student3.registerCourse(course);
         boolean Result = student.registerCourse(course);
         Assert.assertEquals(expResult, Result);
-
     }
 
     /*
@@ -74,7 +72,6 @@ public class StudentTest {
     case 3: middle student of three drops the course and returns true (stu1, stu2, stu3 registered, stu2 drops)
     case 4: student drops a course, then registers in it again and returns true (stu1, course1, course1)
      */
-
     @Test
     public void dropcourse1() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
@@ -85,7 +82,6 @@ public class StudentTest {
         boolean expResult = true;
         boolean Result = student.dropCourse(course);
         Assert.assertEquals(expResult, Result);
-
     }
 
     @Test
@@ -97,7 +93,6 @@ public class StudentTest {
         boolean expResult = false;
         boolean Result = student.dropCourse(course);
         Assert.assertEquals(expResult, Result);
-
     }
 
     @Test
@@ -114,7 +109,6 @@ public class StudentTest {
         boolean expResult = true;
         boolean Result = student2.dropCourse(course);
         Assert.assertEquals(expResult, Result);
-
     }
 
     @Test
@@ -128,7 +122,6 @@ public class StudentTest {
         boolean expResult = true;
         boolean Result = student.registerCourse(course);
         Assert.assertEquals(expResult, Result);
-
     }
 
     /*
@@ -138,7 +131,6 @@ public class StudentTest {
     case 3: student registered in a course, and the course does not appear in the output ("bingus dingus", department "Programming", course1)
     case 4: student whose department was created with an invalid name ("bingus dingus", department "Cool math!!")
      */
-
     @Test
     public void toSimplifiedString1() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
@@ -152,8 +144,8 @@ public class StudentTest {
                 '}';;
         String Result = student.toSimplifiedString();
         Assert.assertEquals(expResult, Result);
-
     }
+
     @Test
     public void toSimplifiedString2() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
@@ -167,8 +159,8 @@ public class StudentTest {
                 '}';;
         String Result = student.toSimplifiedString();
         Assert.assertEquals(expResult, Result);
-
     }
+
     @Test
     public void toSimplifiedString3() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
@@ -183,8 +175,8 @@ public class StudentTest {
                 '}';;
         String Result = student.toSimplifiedString();
         Assert.assertEquals(expResult, Result);
-
     }
+
     @Test
     public void toSimplifiedString4() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
@@ -198,7 +190,6 @@ public class StudentTest {
                 '}';;
         String Result = student.toSimplifiedString();
         Assert.assertEquals(expResult, Result);
-
     }
 
     /*
@@ -221,12 +212,12 @@ public class StudentTest {
                 ", gender=" + student.getGender() +
                 ", address=" + student.getAddress() +
                 ", department=" + student.getDepartment().getDepartmentName() +
-                ", registeredCourses=" + "[" + course.getCourseId() +", " + course.getCourseName()+", "+course.getDepartment().toString() + "]" +
+                ", registeredCourses=" + "[" + course.getCourseId() + ", " + course.getCourseName() + ", " + course.getDepartment().toString() + "]" +
                 '}';
         String Result = student.toString();
         Assert.assertEquals(expResult, Result);
-
     }
+
     @Test
     public void toString2() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
@@ -243,8 +234,8 @@ public class StudentTest {
                 '}';
         String Result = student.toString();
         Assert.assertEquals(expResult, Result);
-
     }
+
     @Test
     public void toString3() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
@@ -260,12 +251,12 @@ public class StudentTest {
                 ", gender=" + student.getGender() +
                 ", address=" + student.getAddress() +
                 ", department=" + student.getDepartment().getDepartmentName() +
-                ", registeredCourses=" + "[" + course.getCourseId() + ", " + course.getCourseName() + ", " +course.getDepartment().toString() + ", " + course2.getCourseId() +", " + course2.getCourseName()+", "+course2.getDepartment().toString() + "]" +
+                ", registeredCourses=" + "[" + course.getCourseId() + ", " + course.getCourseName() + ", " + course.getDepartment().toString() + ", " + course2.getCourseId() + ", " + course2.getCourseName() + ", " + course2.getDepartment().toString() + "]" +
                 '}';
         String Result = student.toString();
         Assert.assertEquals(expResult, Result);
-
     }
+
     @Test
     public void toString4() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "STINKY");
@@ -279,12 +270,9 @@ public class StudentTest {
                 ", gender=" + student.getGender() +
                 ", address=" + "Address(streetNo=0, street=null, city=null, province=null, postalCode=null)" +
                 ", department=" + student.getDepartment().getDepartmentName() +
-                ", registeredCourses=" + "[" + course.getCourseId() +", " + course.getCourseName()+", "+course.getDepartment().toString() + "]" +
+                ", registeredCourses=" + "[" + course.getCourseId() + ", " + course.getCourseName() + ", " + course.getDepartment().toString() + "]" +
                 '}';
         String Result = student.toString();
         Assert.assertEquals(expResult, Result);
-
     }
-
-
 }
