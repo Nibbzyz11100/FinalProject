@@ -17,7 +17,6 @@ public class Main {
         Student stu3 = new Student("gnaw iyyyyy", Student.Gender.MALE, address3,dep1);
 
         Course course1 = new Course("bondage class", dep1);
-        course1.setCourseName("hai");
         course1.setDepartment(dep1);
 
 
@@ -33,10 +32,8 @@ public class Main {
         System.out.println(course1);
         course1.generateScores();
         course1.displayScores();
-        stu3.registerCourse(course1);
-        course1.displayScores();
-        stu3.dropCourse(course1);
-        course1.displayScores();
+
+
 
     }
 }

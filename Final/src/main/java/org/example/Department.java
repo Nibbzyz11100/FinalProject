@@ -33,8 +33,8 @@ public class Department {
     }
 
     public Department(String departmentName) {
-        this.departmentName = isDepartmentNameValid(departmentName) ? Util.toTitleCase(departmentName) : "[null]";
-        this.departmentId = isDepartmentNameValid(departmentName) ? String.format("D%02d",++nextId) : "[null]";
+        this.departmentName = isDepartmentNameValid(departmentName) ? Util.toTitleCase(departmentName) : null;
+        this.departmentId = isDepartmentNameValid(departmentName) ? String.format("D%02d",++nextId) : null;
     }
 
     public void setDepartmentName(String departmentName) {

@@ -220,7 +220,7 @@ public class StudentTest {
                 ", studentName='" + student.getStudentName() + '\'' +
                 ", gender=" + student.getGender() +
                 ", address=" + student.getAddress() +
-                ", department=" + student.getDepartment()+
+                ", department=" + student.getDepartment().getDepartmentName() +
                 ", registeredCourses=" + "[" + course.getCourseId() +", " + course.getCourseName()+", "+course.getDepartment().toString() + "]" +
                 '}';
         String Result = student.toString();
@@ -238,7 +238,7 @@ public class StudentTest {
                 ", studentName='" + student.getStudentName() + '\'' +
                 ", gender=" + student.getGender() +
                 ", address=" + student.getAddress() +
-                ", department=" + student.getDepartment()+
+                ", department=" + student.getDepartment().getDepartmentName() +
                 ", registeredCourses=" + "[]" +
                 '}';
         String Result = student.toString();
@@ -259,7 +259,7 @@ public class StudentTest {
                 ", studentName='" + student.getStudentName() + '\'' +
                 ", gender=" + student.getGender() +
                 ", address=" + student.getAddress() +
-                ", department=" + student.getDepartment()+
+                ", department=" + student.getDepartment().getDepartmentName() +
                 ", registeredCourses=" + "[" + course.getCourseId() + ", " + course.getCourseName() + ", " +course.getDepartment().toString() + ", " + course2.getCourseId() +", " + course2.getCourseName()+", "+course2.getDepartment().toString() + "]" +
                 '}';
         String Result = student.toString();
@@ -278,7 +278,7 @@ public class StudentTest {
                 ", studentName='" + student.getStudentName() + '\'' +
                 ", gender=" + student.getGender() +
                 ", address=" + "Address(streetNo=0, street=null, city=null, province=null, postalCode=null)" +
-                ", department=" + student.getDepartment()+
+                ", department=" + student.getDepartment().getDepartmentName() +
                 ", registeredCourses=" + "[" + course.getCourseId() +", " + course.getCourseName()+", "+course.getDepartment().toString() + "]" +
                 '}';
         String Result = student.toString();

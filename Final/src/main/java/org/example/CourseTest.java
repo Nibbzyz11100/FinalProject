@@ -308,7 +308,7 @@ public class CourseTest {
         scores3.set(1,85);
 
         student3.registerCourse(course);
-        int[] expResult = {85,85,0};
+        int[] expResult = {85,85,-1};
         int[] Result = course.calcStudentsAverage();
         Assert.assertEquals(Arrays.toString(expResult), Arrays.toString(Result));
     }

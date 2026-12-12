@@ -92,10 +92,18 @@ public class Course {
      * Generates one random score for each student in each assignment of this course.
      */
     void generateScores() {
+
         for (Assignment assignment : assignments) {
             for (Student student : registeredStudents) {
                 assignment.generateRandomScore();
             }
+
+        }
+        int[] avgs = calcStudentsAverage();
+        this.addAssignment("Final Score", 0);
+        System.out.println(this.getAssignments().getLast().getScores());
+        for (int i = 0; i < avgs.length; i++) {
+            this.getAssignments().getLast().getScores().add(i, avgs[i]);
         }
     }
 
@@ -150,7 +158,7 @@ public class Course {
     void displayScores() {
         int longestStudentName = findLongestStudentName();
 
-        System.out.printf("COURSE:%s(%s)\n", courseName, courseId);
+        System.out.printf("Course:%s(%s)\n", courseName, courseId);
         int finalColumnWidth = longestStudentName;
 
         for (Assignment assignment : assignments) {
@@ -164,13 +172,13 @@ public class Course {
 
             System.out.printf(assignmentFormat, assignment.getAssignmentName());
         }
-        String finalScoreHeaderFormat = "%" + (finalColumnWidth + 5) + "s\n";
-        System.out.printf(finalScoreHeaderFormat, "Final Score");
+        System.out.printf("\n");
 
         for (Student student : registeredStudents) {
             int studentIndex = registeredStudents.indexOf(student);
             System.out.printf("%s", student.getStudentName());
             for (Assignment assignment : assignments) {
+
                 int columnWidth;
                 if (assignments.indexOf(assignment) == 0) {
                     columnWidth = findLongestAssignmentName() + findLongestStudentName() - student.getStudentName().length();
@@ -184,8 +192,7 @@ public class Course {
                 System.out.printf(scoreFormat, assignment.getScores().get(studentIndex));
 
             }
-            String finalScoreRowFormat = "%" + ("final score".length() + 5) + "s\n";
-            System.out.printf(finalScoreRowFormat, Math.round(calcStudentsAverage()[studentIndex]) + "");
+            System.out.printf("\n");
         }
         System.out.printf("Average");
         int averageColumnWidth;
@@ -197,7 +204,9 @@ public class Course {
                 averageColumnWidth = findLongestAssignmentName();
             }
             String averageFormat = "%" + (averageColumnWidth) + "s ";
-            System.out.printf(averageFormat, Math.round(assignment.calcAssignmentAvg()));
+            if (assignments.indexOf(assignment) != assignments.indexOf(assignments.getLast())) {
+                System.out.printf(averageFormat, Math.round(assignment.calcAssignmentAvg()));
+            }
         }
         System.out.printf("\n");
 
