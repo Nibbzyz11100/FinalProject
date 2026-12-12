@@ -4,18 +4,18 @@ import java.util.ArrayList;
 
 public class Main {
     static void main() {
-        Address address1 = new Address(12,"street","Montreal", Address.Province.QC, "A1A1B1");
-        Address address2 = new Address(13,"love","Montreal", Address.Province.QC, "A2E1B1");
-        Address address3 = new Address(25,"hope","Montreal", Address.Province.QC, "A1A9K1");
+        Address address1 = new Address(12, "street", "Montreal", Address.Province.QC, "A1A1B1");
+        Address address2 = new Address(13, "love", "Montreal", Address.Province.QC, "A2E1B1");
+        Address address3 = new Address(25, "hope", "Montreal", Address.Province.QC, "A1A9K1");
 
-        Department department = new Department("Fart");
+        Department department = new Department("defartment");
 
         Student student = new Student("bingus dingus", Student.Gender.MALE, address1, department);
         Student student2 = new Student("ladis washeroum", Student.Gender.FEMALE, address2, department);
         Student student3 = new Student("bingus dingus the second", Student.Gender.MALE, address1, department);
 
-        Course course = new Course("Intro to Farting",department);
-        Course course2 = new Course("Farting class intro",department);
+        Course course = new Course("Intro to Farting", department);
+        Course course2 = new Course("Farting class intro", department);
         course.registerStudent(student);
         course.registerStudent(student2);
         course.registerStudent(student3);
@@ -48,7 +48,5 @@ public class Main {
         course2.generateScores();
 
         course2.displayScores();
-
-
     }
 }
