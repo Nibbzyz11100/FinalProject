@@ -141,7 +141,7 @@ public class StudentTest {
                 "studentId='" + student.getStudentId() + '\'' +
                 ", studentName='" + "Bingus Dingus" + '\'' +
                 ", department=" + department.getDepartmentName() +
-                '}';;
+                '}';
         String result = student.toSimplifiedString();
         Assert.assertEquals(expResult, result);
     }
@@ -156,7 +156,7 @@ public class StudentTest {
                 "studentId='" + student.getStudentId() + '\'' +
                 ", studentName='" + "Bingus Dingus" + '\'' +
                 ", department=" + department.getDepartmentName() +
-                '}';;
+                '}';
         String result = student.toSimplifiedString();
         Assert.assertEquals(expResult, result);
     }
@@ -172,7 +172,7 @@ public class StudentTest {
                 "studentId='" + student.getStudentId() + '\'' +
                 ", studentName='" + "Bingus Dingus" + '\'' +
                 ", department=" + department.getDepartmentName() +
-                '}';;
+                '}';
         String result = student.toSimplifiedString();
         Assert.assertEquals(expResult, result);
     }
@@ -187,7 +187,7 @@ public class StudentTest {
                 "studentId='" + student.getStudentId() + '\'' +
                 ", studentName='" + "Bingus Dingus" + '\'' +
                 ", department=" + department.getDepartmentName() +
-                '}';;
+                '}';
         String result = student.toSimplifiedString();
         Assert.assertEquals(expResult, result);
     }
