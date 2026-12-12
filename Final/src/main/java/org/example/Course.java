@@ -163,7 +163,6 @@ public class Course {
 
         if (scorefull) {
             System.out.printf("Course:%s(%s)\n", courseName, courseId);
-            int j = assignments.size();
             int i = assignments.size();
             while (assignments.get(i - 2).getAssignmentName().equalsIgnoreCase("Final Score")) {
                 --i;
@@ -214,9 +213,9 @@ public class Course {
                     averageColumnWidth = findLongestAssignmentName();
                 }
                 String averageFormat = "%" + (averageColumnWidth) + "s ";
-                int avgLen = i - 1 - (j - i);
+                int avgLen = i - 1;
 
-                if (assignments.indexOf(assignment) < avgLen) {
+                if (assignments.indexOf(assignment) < avgLen && !(assignment.getAssignmentName().equalsIgnoreCase("Final Score") && assignments.indexOf(assignment) != assignments.indexOf(assignments.getLast()))) {
                     System.out.printf(averageFormat, Math.round(assignment.calcAssignmentAvg()));
                 }
             }
