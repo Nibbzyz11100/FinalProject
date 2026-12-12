@@ -88,15 +88,21 @@ public class Course {
      * Generates one random score for each student in each assignment, then adds a "Final Score" assignment holding each student's weighted average.
      */
     public void generateScores() {
+        if (this.getAssignments().getLast().getScores().size() == this.getRegisteredStudents().size()) {
+            return;
+        }
         for (Assignment assignment : assignments) {
+
             for (Student student : registeredStudents) {
+                assignment.getScores().add(registeredStudents.size());
                 assignment.generateRandomScore();
             }
         }
+        System.out.println("nums done");
         int[] avgs = calcStudentsAverage();
         this.addAssignment("Final Score", 0);
-        for (int i = 0; i < avgs.length; i++) {
-            this.getAssignments().getLast().getScores().add(i, avgs[i]);
+        for (int i = 0; i < registeredStudents.size(); i++) {
+                this.getAssignments().getLast().getScores().add(i, avgs[i]);
         }
     }
 

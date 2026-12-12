@@ -26,17 +26,23 @@ public class Assignment {
      */
     public void generateRandomScore() {
         Random random = new Random();
-
+        int studentNum = this.getScores().getLast();
+        this.getScores().removeLast();
         int scoreBand = random.nextInt(0, 11);
 
-        this.getScores().add(switch (scoreBand) {
-            case 0 -> random.nextInt(0, 60);
-            case 1, 2 -> random.nextInt(60, 70);
-            case 3, 4 -> random.nextInt(70, 80);
-            case 5, 6, 7, 8 -> random.nextInt(80, 90);
-            case 9, 10 -> random.nextInt(90, 101);
-            default -> 0;
-        });
+            this.getScores().add(switch (scoreBand) {
+                case 0 -> random.nextInt(0, 60);
+                case 1, 2 -> random.nextInt(60, 70);
+                case 3, 4 -> random.nextInt(70, 80);
+                case 5, 6, 7, 8 -> random.nextInt(80, 90);
+                case 9, 10 -> random.nextInt(90, 101);
+                default -> 0;
+            });
+
+            while (this.getScores().size() > studentNum) {
+                this.getScores().removeLast();
+            }
+
     }
 
     /**
@@ -46,16 +52,19 @@ public class Assignment {
      */
     public double calcAssignmentAvg() {
         double sum = 0;
-        int size = scores.size();
+        int size1 = scores.size();
         for (Integer score : scores) {
+
+
             if (score == null) {
-                size--;
+                size1 += -1;
             } else {
                 sum += score;
             }
-        }
 
-        return sum / size;
+
+        }
+        return sum / size1;
     }
 
     @Override
