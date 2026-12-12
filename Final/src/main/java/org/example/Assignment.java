@@ -22,7 +22,7 @@ public class Assignment {
     }
 
     /**
-     * Generates one random score, using a random band from 0 to 10 to pick its range, and adds it to the scores list.
+     * Replaces the student count stored as the last score with one random score, picked by a random band from 0 to 10, then trims the scores list to that student count.
      */
     public void generateRandomScore() {
         Random random = new Random();
@@ -30,19 +30,18 @@ public class Assignment {
         this.getScores().removeLast();
         int scoreBand = random.nextInt(0, 11);
 
-            this.getScores().add(switch (scoreBand) {
-                case 0 -> random.nextInt(0, 60);
-                case 1, 2 -> random.nextInt(60, 70);
-                case 3, 4 -> random.nextInt(70, 80);
-                case 5, 6, 7, 8 -> random.nextInt(80, 90);
-                case 9, 10 -> random.nextInt(90, 101);
-                default -> 0;
-            });
+        this.getScores().add(switch (scoreBand) {
+            case 0 -> random.nextInt(0, 60);
+            case 1, 2 -> random.nextInt(60, 70);
+            case 3, 4 -> random.nextInt(70, 80);
+            case 5, 6, 7, 8 -> random.nextInt(80, 90);
+            case 9, 10 -> random.nextInt(90, 101);
+            default -> 0;
+        });
 
-            while (this.getScores().size() > studentNum) {
-                this.getScores().removeLast();
-            }
-
+        while (this.getScores().size() > studentNum) {
+            this.getScores().removeLast();
+        }
     }
 
     /**
@@ -52,19 +51,15 @@ public class Assignment {
      */
     public double calcAssignmentAvg() {
         double sum = 0;
-        int size1 = scores.size();
+        int size = scores.size();
         for (Integer score : scores) {
-
-
             if (score == null) {
-                size1 += -1;
+                size += -1;
             } else {
                 sum += score;
             }
-
-
         }
-        return sum / size1;
+        return sum / size;
     }
 
     @Override

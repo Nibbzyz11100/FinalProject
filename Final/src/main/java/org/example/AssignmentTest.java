@@ -119,7 +119,6 @@ public class AssignmentTest {
     case 1: general case, assignment with a name and a weight ("assignment", 0.3)
     case 2: empty name is replaced by "[Null]" ("", 0.3)
      */
-
     @Test
     public void toString1() {
         Assignment assignment = new Assignment("assignment", 0.3);
@@ -143,16 +142,17 @@ public class AssignmentTest {
         String result = assignment.toString();
         Assert.assertEquals(expResult, result);
     }
+
     /*
-     addAssignment
-     The returned boolean is always true, so each case also checks the assignments list.
-     case 1: general case, new assignment is added and its name is title-cased ("test", 0.3)
-     case 2: same name and weight added a second time is not added again, and the list stays at 1 ("test", 0.3, added twice)
-     case 3: assignment added after a student registered is added to the list (stu1 registered, then "test", 0.3)
-     case 4: assignment added after generateScores is added after the "Final Score" assignment, so the list has 2 (stu1 registered, generateScores, then "test", 0.3)
-     case 5: third assignment added after two others brings the list to 3 (stu1 registered, "test", "test2", then "test3")
-     case 6: multi-word lowercase name is converted to title case ("midterm exam", 0.3)
-      */
+    addAssignment
+    The returned boolean is always true, so each case also checks the assignments list.
+    case 1: general case, new assignment is added and its name is title-cased ("test", 0.3)
+    case 2: same name and weight added a second time is not added again, and the list stays at 1 ("test", 0.3, added twice)
+    case 3: assignment added after a student registered is added to the list (stu1 registered, then "test", 0.3)
+    case 4: assignment added after generateScores is added after the "Final Score" assignment, so the list has 2 (stu1 registered, generateScores, then "test", 0.3)
+    case 5: third assignment added after two others brings the list to 3 (stu1 registered, "test", "test2", then "test3")
+    case 6: multi-word lowercase name is converted to title case ("midterm exam", 0.3)
+     */
     @Test
     public void addAssignment1() {
         Department department = new Department("Math");
