@@ -74,9 +74,9 @@ public class Course {
             for (Assignment assignment : assignments) {
                 double weight = assignment.getWeight();
                 if (assignment.getScores().toArray()[i] == null) {
-                    sum = -1;
+                    sum += 0;
                 } else {
-                    sum = (sum + (Integer.parseInt(assignment.getScores().toArray()[i].toString()) * weight));
+                    sum += (Integer.parseInt(assignment.getScores().toArray()[i].toString()) * weight);
                 }
             }
             averages[i] = (int) sum;
@@ -88,9 +88,7 @@ public class Course {
      * Generates one random score for each student in each assignment and adds a "Final Score" assignment with each student's weighted average, unless the last assignment already has a score for every student.
      */
     public void generateScores() {
-        if (this.getAssignments().getLast().getScores().size() == this.getRegisteredStudents().size()) {
-            return;
-        }
+
         for (Assignment assignment : assignments) {
             for (Student student : registeredStudents) {
                 assignment.getScores().add(registeredStudents.size());
@@ -153,9 +151,16 @@ public class Course {
      */
     public void displayScores() {
         System.out.printf("Course:%s(%s)\n", courseName, courseId);
+        int j = assignments.size();
+        int i = assignments.size();
+        while (assignments.get(i-2).getAssignmentName().equalsIgnoreCase("Final Score")) {
+            --i;
+            System.out.println("hi");
+            assignments.removeLast();
+        }
 
         for (Assignment assignment : assignments) {
-            if (!(assignment.getAssignmentName().equals("Final Score") && assignments.indexOf(assignment) != assignments.indexOf(assignments.getLast()))) {
+            if (!(assignment.getAssignmentName().equalsIgnoreCase("Final Score") && assignments.indexOf(assignment) != assignments.indexOf(assignments.getLast()))) {
                 int columnWidth;
                 if (assignments.indexOf(assignment) == 0) {
                     columnWidth = findLongestAssignmentName() + findLongestStudentName();
@@ -173,7 +178,7 @@ public class Course {
             int studentIndex = registeredStudents.indexOf(student);
             System.out.printf("%s", student.getStudentName());
             for (Assignment assignment : assignments) {
-                if (!(assignment.getAssignmentName().equals("Final Score") && assignments.indexOf(assignment) != assignments.indexOf(assignments.getLast()))) {
+                if (!(assignment.getAssignmentName().equalsIgnoreCase("Final Score") && assignments.indexOf(assignment) != assignments.indexOf(assignments.getLast()))) {
                     int columnWidth;
                     if (assignments.indexOf(assignment) == 0) {
                         columnWidth = findLongestAssignmentName() + findLongestStudentName() - student.getStudentName().length();
@@ -198,7 +203,9 @@ public class Course {
                 averageColumnWidth = findLongestAssignmentName();
             }
             String averageFormat = "%" + (averageColumnWidth) + "s ";
-            if (assignments.indexOf(assignment) != assignments.indexOf(assignments.getLast())) {
+            int avgLen = i - 1 - (j - i);
+
+            if (assignments.indexOf(assignment) < avgLen ) {
                 System.out.printf(averageFormat, Math.round(assignment.calcAssignmentAvg()));
             }
         }
