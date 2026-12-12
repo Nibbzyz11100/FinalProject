@@ -150,66 +150,78 @@ public class Course {
      * Prints a table of each student's assignment scores and final score, followed by a row of assignment averages.
      */
     public void displayScores() {
-        System.out.printf("Course:%s(%s)\n", courseName, courseId);
-        int j = assignments.size();
-        int i = assignments.size();
-        while (assignments.get(i-2).getAssignmentName().equalsIgnoreCase("Final Score")) {
-            --i;
-            System.out.println("hi");
-            assignments.removeLast();
-        }
 
-        for (Assignment assignment : assignments) {
-            if (!(assignment.getAssignmentName().equalsIgnoreCase("Final Score") && assignments.indexOf(assignment) != assignments.indexOf(assignments.getLast()))) {
-                int columnWidth;
-                if (assignments.indexOf(assignment) == 0) {
-                    columnWidth = findLongestAssignmentName() + findLongestStudentName();
-                } else {
-                    columnWidth = findLongestAssignmentName();
+        boolean scorefull = false;
+
+        if (!this.getAssignments().isEmpty() ) {
+            for (Assignment assignment : assignments) {
+                if (!assignment.getScores().isEmpty()) {
+                    scorefull = true;
                 }
-                String assignmentFormat = "%" + columnWidth + "s ";
-
-                System.out.printf(assignmentFormat, assignment.getAssignmentName());
             }
         }
-        System.out.printf("\n");
 
-        for (Student student : registeredStudents) {
-            int studentIndex = registeredStudents.indexOf(student);
-            System.out.printf("%s", student.getStudentName());
+        if (scorefull) {
+            System.out.printf("Course:%s(%s)\n", courseName, courseId);
+            int j = assignments.size();
+            int i = assignments.size();
+            while (assignments.get(i - 2).getAssignmentName().equalsIgnoreCase("Final Score")) {
+                --i;
+                System.out.println("hi");
+                assignments.removeLast();
+            }
+
             for (Assignment assignment : assignments) {
                 if (!(assignment.getAssignmentName().equalsIgnoreCase("Final Score") && assignments.indexOf(assignment) != assignments.indexOf(assignments.getLast()))) {
                     int columnWidth;
                     if (assignments.indexOf(assignment) == 0) {
-                        columnWidth = findLongestAssignmentName() + findLongestStudentName() - student.getStudentName().length();
+                        columnWidth = findLongestAssignmentName() + findLongestStudentName();
                     } else {
                         columnWidth = findLongestAssignmentName();
                     }
-                    String scoreFormat = "%" + (columnWidth) + "s ";
-                    System.out.printf(scoreFormat, assignment.getScores().get(studentIndex));
+                    String assignmentFormat = "%" + columnWidth + "s ";
+
+                    System.out.printf(assignmentFormat, assignment.getAssignmentName());
                 }
+            }
+            System.out.printf("\n");
+
+            for (Student student : registeredStudents) {
+                int studentIndex = registeredStudents.indexOf(student);
+                System.out.printf("%s", student.getStudentName());
+                for (Assignment assignment : assignments) {
+                    if (!(assignment.getAssignmentName().equalsIgnoreCase("Final Score") && assignments.indexOf(assignment) != assignments.indexOf(assignments.getLast()))) {
+                        int columnWidth;
+                        if (assignments.indexOf(assignment) == 0) {
+                            columnWidth = findLongestAssignmentName() + findLongestStudentName() - student.getStudentName().length();
+                        } else {
+                            columnWidth = findLongestAssignmentName();
+                        }
+                        String scoreFormat = "%" + (columnWidth) + "s ";
+                        System.out.printf(scoreFormat, assignment.getScores().get(studentIndex));
+                    }
 
 
+                }
+                System.out.printf("\n");
+            }
+            System.out.printf("Average");
+            int averageColumnWidth;
+            for (Assignment assignment : assignments) {
+                if (assignments.indexOf(assignment) == 0) {
+                    averageColumnWidth = findLongestAssignmentName() + findLongestStudentName() - "Average".length();
+                } else {
+                    averageColumnWidth = findLongestAssignmentName();
+                }
+                String averageFormat = "%" + (averageColumnWidth) + "s ";
+                int avgLen = i - 1 - (j - i);
 
+                if (assignments.indexOf(assignment) < avgLen) {
+                    System.out.printf(averageFormat, Math.round(assignment.calcAssignmentAvg()));
+                }
             }
             System.out.printf("\n");
         }
-        System.out.printf("Average");
-        int averageColumnWidth;
-        for (Assignment assignment : assignments) {
-            if (assignments.indexOf(assignment) == 0) {
-                averageColumnWidth = findLongestAssignmentName() + findLongestStudentName() - "Average".length();
-            } else {
-                averageColumnWidth = findLongestAssignmentName();
-            }
-            String averageFormat = "%" + (averageColumnWidth) + "s ";
-            int avgLen = i - 1 - (j - i);
-
-            if (assignments.indexOf(assignment) < avgLen ) {
-                System.out.printf(averageFormat, Math.round(assignment.calcAssignmentAvg()));
-            }
-        }
-        System.out.printf("\n");
     }
 
     /**

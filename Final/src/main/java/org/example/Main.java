@@ -19,6 +19,7 @@ public class Main {
         course.registerStudent(student);
         course.registerStudent(student2);
         course.registerStudent(student3);
+        student3.dropCourse(course);
         course.addAssignment("fart quiz 1", 0.1);
         course.addAssignment("fart quiz 2", 0.1);
         course.addAssignment("fart quiz 3/4", 0.2);
@@ -29,6 +30,7 @@ public class Main {
 
         student.registerCourse(course2);
         student2.registerCourse(course2);
+        student2.dropCourse(course2);
 
         course2.addAssignment("fart quiz1", 0.1);
         course2.addAssignment("fart quiz2", 0.1);
@@ -38,6 +40,7 @@ public class Main {
 
         course2.displayScores();
         student3.registerCourse(course2);
+        student3.dropCourse(course2);
         course2.addAssignment("fart exam5", 0.1);
         course2.addAssignment("fart quiz6", 0.1);
         course2.addAssignment("fart quiz7", 0.1);
