@@ -172,7 +172,7 @@ public class CourseTest {
     case 2: every score is 91 and the average stays 91 (3 students, weights 0.3, 0.3, 0.4)
     case 3: two students, averages come back in registration order (stu1 all 100, stu2 all 50, weights 0.5, 0.5)
     case 4: course with no students gives an empty array ([])
-    case 5: student who registers after the scores exist has null scores and gets -1 (stu1 and stu2 all 85, stu3 registered later)
+    case 5: student who registers after the scores exist has null scores and gets 0 (stu1 and stu2 all 85, stu3 registered later)
      */
     @Test
     public void calcStudentAvg1() {
