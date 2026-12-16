@@ -92,7 +92,9 @@ public class Course {
      * Generates one random score for each student in each assignment and adds a "Final Score" assignment with each student's weighted average.
      */
     public void generateScores() {
-
+        if(registeredStudents.isEmpty() || assignments.isEmpty()){
+            return;
+        }
         for (Assignment assignment : assignments) {
             for (Student student : registeredStudents) {
                 assignment.getScores().add(registeredStudents.size());

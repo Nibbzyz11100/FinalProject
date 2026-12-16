@@ -21,7 +21,8 @@ public class Main {
         Course course = new Course("Intro to Farting", department);
         Course course2 = new Course("Farting class intro", department);
         Course course3 = new Course("null", department);
-
+        course.generateScores();
+        course.displayScores();
         // ---- course: assignments and students registered in a mixed order ----
 
         // Poop is added first, so every student who registers after it has no score for it (null)
