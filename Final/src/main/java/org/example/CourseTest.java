@@ -407,4 +407,177 @@ public class CourseTest {
         int result = course.findLongestAssignmentName();
         Assert.assertEquals(expResult, result);
     }
+
+    /*
+    toSimplifiedString
+    case 1: general case, new course with the default credits of 0.0 ("Evil math", department "Math")
+    case 2: credits set after creation appear in the output ("Evil math", credits 3.5)
+    case 3: course with a student and an assignment, and neither appears in the output ("Evil math", stu1, "quiz")
+    case 4: course whose department was created with an invalid name shows a null department ("Evil math", department "Cool math!!")
+     */
+    @Test
+    public void toSimplifiedString1() {
+        Department department = new Department("Math");
+        Course course = new Course("Evil math", department);
+        String expResult = "Course{" +
+                "courseName='" + "Evil Math" + '\'' +
+                ", credits=" + "0.0" +
+                ", department=" + "Math" +
+                ", courseId='" + course.getCourseId() + '\'' +
+                '}';
+        String result = course.toSimplifiedString();
+        Assert.assertEquals(expResult, result);
+    }
+
+    @Test
+    public void toSimplifiedString2() {
+        Department department = new Department("Math");
+        Course course = new Course("Evil math", department);
+        course.setCredits(3.5);
+        String expResult = "Course{" +
+                "courseName='" + "Evil Math" + '\'' +
+                ", credits=" + "3.5" +
+                ", department=" + "Math" +
+                ", courseId='" + course.getCourseId() + '\'' +
+                '}';
+        String result = course.toSimplifiedString();
+        Assert.assertEquals(expResult, result);
+    }
+
+    @Test
+    public void toSimplifiedString3() {
+        Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
+        Department department = new Department("Math");
+        Student student = new Student("mia chen", Student.Gender.FEMALE, address, department);
+        Course course = new Course("Evil math", department);
+        student.registerCourse(course);
+        course.addAssignment("quiz", 1.0);
+        String expResult = "Course{" +
+                "courseName='" + "Evil Math" + '\'' +
+                ", credits=" + "0.0" +
+                ", department=" + "Math" +
+                ", courseId='" + course.getCourseId() + '\'' +
+                '}';
+        String result = course.toSimplifiedString();
+        Assert.assertEquals(expResult, result);
+    }
+
+    @Test
+    public void toSimplifiedString4() {
+        Department department = new Department("Cool math!!");
+        Course course = new Course("Evil math", department);
+        String expResult = "Course{" +
+                "courseName='" + "Evil Math" + '\'' +
+                ", credits=" + "0.0" +
+                ", department=" + "null" +
+                ", courseId='" + course.getCourseId() + '\'' +
+                '}';
+        String result = course.toSimplifiedString();
+        Assert.assertEquals(expResult, result);
+    }
+
+    /*
+    toString
+    case 1: general case, one student and one assignment whose weight adds up to 1 ("Evil math", stu1, "quiz" 1.0)
+    case 2: course with no students and no assignments, so both lists are empty and the weight is not valid ("Evil math")
+    case 3: two students, listed in registration order ("Evil math", stu1, stu2)
+    case 4: assignment weights that do not add up to 1 show weight valid as false ("Evil math", "quiz" 0.3, "exam" 0.3)
+    case 5: credits set after creation appear in the output ("Evil math", credits 3.0)
+     */
+    @Test
+    public void toString1() {
+        Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
+        Department department = new Department("Math");
+        Student student = new Student("ethan collins", Student.Gender.MALE, address, department);
+        Course course = new Course("Evil math", department);
+        student.registerCourse(course);
+        course.addAssignment("quiz", 1.0);
+        String expResult = "Course{" +
+                "courseName='" + "Evil Math" + '\'' +
+                ", credits=" + "0.0" +
+                ", department=" + "Math" +
+                ", assignments=" + "[" + course.getAssignments().getFirst().toString() + "]" +
+                ", students=" + "[" + student.toSimplifiedString() + "]" +
+                ", courseId='" + course.getCourseId() + '\'' +
+                ", assignment weight valid=" + "true" +
+                '}';
+        String result = course.toString();
+        Assert.assertEquals(expResult, result);
+    }
+
+    @Test
+    public void toString2() {
+        Department department = new Department("Math");
+        Course course = new Course("Evil math", department);
+        String expResult = "Course{" +
+                "courseName='" + "Evil Math" + '\'' +
+                ", credits=" + "0.0" +
+                ", department=" + "Math" +
+                ", assignments=" + "[]" +
+                ", students=" + "[]" +
+                ", courseId='" + course.getCourseId() + '\'' +
+                ", assignment weight valid=" + "false" +
+                '}';
+        String result = course.toString();
+        Assert.assertEquals(expResult, result);
+    }
+
+    @Test
+    public void toString3() {
+        Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
+        Department department = new Department("Math");
+        Student student = new Student("ethan collins", Student.Gender.MALE, address, department);
+        Student student2 = new Student("lucas bennett", Student.Gender.MALE, address, department);
+        Course course = new Course("Evil math", department);
+        student.registerCourse(course);
+        student2.registerCourse(course);
+        String expResult = "Course{" +
+                "courseName='" + "Evil Math" + '\'' +
+                ", credits=" + "0.0" +
+                ", department=" + "Math" +
+                ", assignments=" + "[]" +
+                ", students=" + "[" + student.toSimplifiedString() + ", " + student2.toSimplifiedString() + "]" +
+                ", courseId='" + course.getCourseId() + '\'' +
+                ", assignment weight valid=" + "false" +
+                '}';
+        String result = course.toString();
+        Assert.assertEquals(expResult, result);
+    }
+
+    @Test
+    public void toString4() {
+        Department department = new Department("Math");
+        Course course = new Course("Evil math", department);
+        course.addAssignment("quiz", 0.3);
+        course.addAssignment("exam", 0.3);
+        String expResult = "Course{" +
+                "courseName='" + "Evil Math" + '\'' +
+                ", credits=" + "0.0" +
+                ", department=" + "Math" +
+                ", assignments=" + "[" + course.getAssignments().getFirst().toString() + ", " + course.getAssignments().get(1).toString() + "]" +
+                ", students=" + "[]" +
+                ", courseId='" + course.getCourseId() + '\'' +
+                ", assignment weight valid=" + "false" +
+                '}';
+        String result = course.toString();
+        Assert.assertEquals(expResult, result);
+    }
+
+    @Test
+    public void toString5() {
+        Department department = new Department("Math");
+        Course course = new Course("Evil math", department);
+        course.setCredits(3.0);
+        String expResult = "Course{" +
+                "courseName='" + "Evil Math" + '\'' +
+                ", credits=" + "3.0" +
+                ", department=" + "Math" +
+                ", assignments=" + "[]" +
+                ", students=" + "[]" +
+                ", courseId='" + course.getCourseId() + '\'' +
+                ", assignment weight valid=" + "false" +
+                '}';
+        String result = course.toString();
+        Assert.assertEquals(expResult, result);
+    }
 }
