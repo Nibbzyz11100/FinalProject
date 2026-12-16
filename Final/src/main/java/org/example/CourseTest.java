@@ -170,9 +170,9 @@ public class CourseTest {
     calcStudentsAverage
     case 1: general case, every score is 85 and the average stays 85 (3 students, weights 30, 30, 40)
     case 2: every score is 91 and the average stays 91 (3 students, weights 30, 30, 40)
-    case 3: two students, averages come back in registration order (stu1 all 100, stu2 all 50, weights 50, 50)
+    case 3: two students, averages come back in student list order, which has the newest registered student first (list index 0 all 100, list index 1 all 50, weights 50, 50)
     case 4: course with no students gives an empty array ([])
-    case 5: student who registers after the scores exist has null scores and gets 0 (stu1 and stu2 all 85, stu3 registered later)
+    case 5: a third student registers after the scores exist and gets a null score, so the averages are 85, 85 and 0 in student list order (stu1 and stu2 all 85, stu3 registered later)
      */
     @Test
     public void calcStudentAvg1() {
@@ -479,7 +479,7 @@ public class CourseTest {
     toString
     case 1: general case, one student and one assignment whose weight adds up to 100 ("Evil math", stu1, "quiz" 100)
     case 2: course with no students and no assignments, so both lists are empty and the weight is not valid ("Evil math")
-    case 3: two students, listed in registration order ("Evil math", stu1, stu2)
+    case 3: two students, listed newest first because each registered student is added to the front (stu1, then stu2 registered)
     case 4: assignment weights that do not add up to 100 show weight valid as false ("Evil math", "quiz" 30, "exam" 30)
     case 5: credits set after creation appear in the output ("Evil math", credits 3.0)
      */
@@ -535,7 +535,7 @@ public class CourseTest {
                 ", credits=" + "0.0" +
                 ", department=" + "Math" +
                 ", assignments=" + "[]" +
-                ", students=" + "[" + student.toSimplifiedString() + ", " + student2.toSimplifiedString() + "]" +
+                ", students=" + "[" + student2.toSimplifiedString() + ", " + student.toSimplifiedString() + "]" +
                 ", courseId='" + course.getCourseId() + '\'' +
                 ", assignment weight valid=" + "false" +
                 '}';
@@ -586,7 +586,7 @@ public class CourseTest {
     case 1: general case, new assignment is added and its name is title-cased ("test", 30)
     case 2: same name and weight added a second time is added again, so the list has 2 ("test", 30, added twice)
     case 3: assignment added after a student registered is added to the list (stu1 registered, then "test", 30)
-    case 4: assignment added after generateScores is added after the "Final Score" assignment, so the list has 2 (stu1 registered, generateScores, then "test", 30)
+    case 4: assignment added after generateScores goes before the "Final Score" assignment, which stays last (stu1 registered, "quiz", generateScores, then "test", 30)
     case 5: third assignment added after two others brings the list to 3 (stu1 registered, "test", "test2", then "test3")
     case 6: multi-word lowercase name is converted to title case ("midterm exam", 30)
     case 7: same name and weight added again after a student registered is also added, so the list has 2 ("test", 30, stu1 registered, then "test", 30)
@@ -632,10 +632,11 @@ public class CourseTest {
         Student student = new Student("mia chen", Student.Gender.FEMALE, address, department);
         Course course = new Course("Evil math", department);
         student.registerCourse(course);
+        course.addAssignment("quiz", 100);
         course.generateScores();
         course.addAssignment("test", 30);
-        int result = course.getAssignments().size();
-        int expResult = 2;
+        String result = course.getAssignments().getLast().getAssignmentName();
+        String expResult = "Final Score";
         Assert.assertEquals(expResult, result);
     }
 

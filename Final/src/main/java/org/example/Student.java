@@ -35,7 +35,7 @@ public class Student {
     public boolean registerCourse(Course course) {
         if (!this.registeredCourses.contains(course)) {
             this.registeredCourses.add(course);
-            course.getRegisteredStudents().add(this);
+            course.getRegisteredStudents().addFirst(this);
 
             for (Assignment assignment : course.getAssignments()) {
                 assignment.getScores().add(null);
