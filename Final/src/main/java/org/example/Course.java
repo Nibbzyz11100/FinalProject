@@ -8,15 +8,19 @@ import util.Util;
 import java.util.ArrayList;
 
 @Getter
-@Setter
 @EqualsAndHashCode
 public class Course {
     private String courseName;
+    @Setter
     private double credits;
+    @Setter
     private Department department;
+    @Setter
     private ArrayList<Assignment> assignments;
+    @Setter
     private ArrayList<Student> registeredStudents;
     private static int nextId = 0;
+    @Setter
     private String courseId;
 
     public Course(String courseName, Department department) {
@@ -39,7 +43,7 @@ public class Course {
             for (Assignment assignment : assignments) {
                 sum += assignment.getWeight();
             }
-            return (sum >= 0.9999 && sum <= 1.0001);
+            return (sum >= 99.999999 && sum <= 100.0000001);
         } else {
             return false;
         }
@@ -76,7 +80,7 @@ public class Course {
                 if (assignment.getScores().toArray()[i] == null) {
                     sum += 0;
                 } else {
-                    sum += (Integer.parseInt(assignment.getScores().toArray()[i].toString()) * weight);
+                    sum += (Integer.parseInt(assignment.getScores().toArray()[i].toString()) * (weight / 100));
                 }
             }
             averages[i] = (int) sum;
@@ -137,11 +141,7 @@ public class Course {
      */
     public boolean addAssignment(String assignmentName, double weight) {
         Assignment assignment = new Assignment(Util.toTitleCase(assignmentName), weight);
-        for (Assignment assignment1 : assignments) {
-            if (assignment.equals(assignment1)) {
-                return true;
-            }
-        }
+
         assignments.add(assignment);
         return true;
     }
@@ -252,5 +252,9 @@ public class Course {
                 ", courseId='" + courseId + '\'' +
                 ", assignment weight valid=" + isAssignmentWeightValid() +
                 '}';
+    }
+
+    public void setCourseName(String courseName) {
+        this.courseName = Util.toTitleCase(courseName);
     }
 }

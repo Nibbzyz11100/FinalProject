@@ -22,37 +22,35 @@ public class Main {
 
         course3.displayScores();
         course.registerStudent(student2);
-        course.registerStudent(student3);
         student3.dropCourse(course);
-        course.addAssignment("fart quiz 1", 0.1);
-        course.addAssignment("fart quiz 2", 0.1);
-        course.addAssignment("fart quiz 3/4", 0.2);
-        course.addAssignment("fart exam 1", 0.3);
-        course.addAssignment("fart exam 2", 0.3);
+        course.addAssignment("fart quiz 1", 10);
+        course.addAssignment("fart quiz 2", 10);
+        course.addAssignment("fart quiz 3/4", 20);
+        course.addAssignment("fart exam 1", 30);
+        course.addAssignment("fart exam 2", 30);
         course.generateScores();
-        course.generateScores();
-        course.generateScores();
+        course.registerStudent(student3);
         course.displayScores();
 
         student.registerCourse(course2);
         student2.registerCourse(course2);
         student2.dropCourse(course2);
 
-        course2.addAssignment("fart quiz1", 0.1);
-        course2.addAssignment("fart quiz2", 0.1);
-        course2.addAssignment("fart quiz3", 0.1);
-        course2.addAssignment("fart exam4", 0.1);
+        course2.addAssignment("fart quiz1", 10);
+        course2.addAssignment("fart quiz2", 10);
+        course2.addAssignment("fart quiz3", 10);
+        course2.addAssignment("fart exam4", 10);
         course2.generateScores();
 
         course2.displayScores();
         student3.registerCourse(course2);
         student3.dropCourse(course2);
-        course2.addAssignment("fart exam5", 0.1);
-        course2.addAssignment("fart quiz6", 0.1);
-        course2.addAssignment("fart quiz7", 0.1);
-        course2.addAssignment("fart quiz8", 0.1);
-        course2.addAssignment("fart exam9", 0.1);
-        course2.addAssignment("fart exam0", 0.1);
+        course2.addAssignment("fart exam5", 10);
+        course2.addAssignment("fart quiz6", 10);
+        course2.addAssignment("fart quiz7", 10);
+        course2.addAssignment("fart quiz8", 10);
+        course2.addAssignment("fart exam9", 10);
+        course2.addAssignment("fart exam0", 10);
         course2.generateScores();
         course2.generateScores();
 
