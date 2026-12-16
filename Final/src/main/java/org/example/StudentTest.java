@@ -211,8 +211,8 @@ public class StudentTest {
                 ", studentName='" + student.getStudentName() + '\'' +
                 ", gender=" + student.getGender() +
                 ", address=" + student.getAddress() +
-                ", department=" + student.getDepartment().getDepartmentName() +
-                ", registeredCourses=" + "[" + course.getCourseId() + ", " + course.getCourseName() + ", " + course.getDepartment().toString() + "]" +
+                ", department=" + student.getDepartment() +
+                ", registeredCourses=" + "[" + course.getCourseId() + ", " + course.getCourseName() + ", " + course.getDepartment().getDepartmentName() + "]" +
                 '}';
         String result = student.toString();
         Assert.assertEquals(expResult, result);
@@ -229,7 +229,7 @@ public class StudentTest {
                 ", studentName='" + student.getStudentName() + '\'' +
                 ", gender=" + student.getGender() +
                 ", address=" + student.getAddress() +
-                ", department=" + student.getDepartment().getDepartmentName() +
+                ", department=" + student.getDepartment() +
                 ", registeredCourses=" + "[]" +
                 '}';
         String result = student.toString();
@@ -250,8 +250,8 @@ public class StudentTest {
                 ", studentName='" + student.getStudentName() + '\'' +
                 ", gender=" + student.getGender() +
                 ", address=" + student.getAddress() +
-                ", department=" + student.getDepartment().getDepartmentName() +
-                ", registeredCourses=" + "[" + course.getCourseId() + ", " + course.getCourseName() + ", " + course.getDepartment().toString() + ", " + course2.getCourseId() + ", " + course2.getCourseName() + ", " + course2.getDepartment().toString() + "]" +
+                ", department=" + student.getDepartment() +
+                ", registeredCourses=" + "[" + course.getCourseId() + ", " + course.getCourseName() + ", " + course.getDepartment().getDepartmentName() + ", " + course2.getCourseId() + ", " + course2.getCourseName() + ", " + course2.getDepartment().getDepartmentName() + "]" +
                 '}';
         String result = student.toString();
         Assert.assertEquals(expResult, result);
@@ -269,8 +269,8 @@ public class StudentTest {
                 ", studentName='" + student.getStudentName() + '\'' +
                 ", gender=" + student.getGender() +
                 ", address=" + "Address(streetNo=0, street=null, city=null, province=null, postalCode=null)" +
-                ", department=" + student.getDepartment().getDepartmentName() +
-                ", registeredCourses=" + "[" + course.getCourseId() + ", " + course.getCourseName() + ", " + course.getDepartment().toString() + "]" +
+                ", department=" + student.getDepartment() +
+                ", registeredCourses=" + "[" + course.getCourseId() + ", " + course.getCourseName() + ", " + course.getDepartment().getDepartmentName() + "]" +
                 '}';
         String result = student.toString();
         Assert.assertEquals(expResult, result);

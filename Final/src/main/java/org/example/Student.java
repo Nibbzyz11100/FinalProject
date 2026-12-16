@@ -94,14 +94,14 @@ public class Student {
         for (Course course : registeredCourses) {
             courseDetails.add(course.getCourseId());
             courseDetails.add(course.getCourseName());
-            courseDetails.add(course.getDepartment().toString());
+            courseDetails.add(course.getDepartment().getDepartmentName());
         }
         return "Student{" +
                 "studentId='" + studentId + '\'' +
                 ", studentName='" + studentName + '\'' +
                 ", gender=" + gender +
                 ", address=" + address +
-                ", department=" + department.getDepartmentName() +
+                ", department=" + department +
                 ", registeredCourses=" + courseDetails +
                 '}';
     }
