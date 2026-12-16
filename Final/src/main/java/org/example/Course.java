@@ -3,7 +3,6 @@ package org.example;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
-import org.junit.experimental.theories.internal.Assignments;
 import util.Util;
 
 import java.util.ArrayList;
