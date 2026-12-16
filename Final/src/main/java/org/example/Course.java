@@ -85,7 +85,7 @@ public class Course {
     }
 
     /**
-     * Generates one random score for each student in each assignment and adds a "Final Score" assignment with each student's weighted average, unless the last assignment already has a score for every student.
+     * Generates one random score for each student in each assignment and adds a "Final Score" assignment with each student's weighted average.
      */
     public void generateScores() {
 
