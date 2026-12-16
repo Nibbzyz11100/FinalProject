@@ -18,7 +18,6 @@ public class CourseTest {
      */
     @Test
     public void isAssignmentWeightValid1() {
-        System.out.println("1");
         Department department = new Department("Math");
         Course course = new Course("Math", department);
         course.addAssignment("1", 30);
@@ -31,7 +30,6 @@ public class CourseTest {
 
     @Test
     public void isAssignmentWeightValid2() {
-        System.out.println("2");
         Department department = new Department("Math");
         Course course = new Course("Math", department);
 
@@ -46,7 +44,6 @@ public class CourseTest {
 
     @Test
     public void isAssignmentWeightValid3() {
-        System.out.println("3");
         Department department = new Department("Math");
         Course course = new Course("Math", department);
         course.addAssignment("1", 10);
@@ -135,9 +132,9 @@ public class CourseTest {
         Department department = new Department("Math");
         Student student = new Student("bingus dingus", Student.Gender.MALE, address, department);
         Course course = new Course("Evil math", department);
-        course.addAssignment("test", 1);
-        course.addAssignment("test2", 1);
-        course.addAssignment("test3", 1);
+        course.addAssignment("test", 30);
+        course.addAssignment("test2", 30);
+        course.addAssignment("test3", 40);
 
         boolean expResult = true;
         boolean result = course.registerStudent(student);
@@ -170,13 +167,13 @@ public class CourseTest {
     }
 
     /*
-calcStudentsAverage
-case 1: general case, every score is 85 and the average stays 85 (3 students, weights 30, 30, 40)
-case 2: every score is 91 and the average stays 91 (3 students, weights 30, 30, 40)
-case 3: two students, averages come back in registration order (stu1 all 100, stu2 all 50, weights 50, 50)
-case 4: course with no students gives an empty array ([])
-case 5: student who registers after the scores exist has null scores and gets 0 (stu1 and stu2 all 85, stu3 registered later)
- */
+    calcStudentsAverage
+    case 1: general case, every score is 85 and the average stays 85 (3 students, weights 30, 30, 40)
+    case 2: every score is 91 and the average stays 91 (3 students, weights 30, 30, 40)
+    case 3: two students, averages come back in registration order (stu1 all 100, stu2 all 50, weights 50, 50)
+    case 4: course with no students gives an empty array ([])
+    case 5: student who registers after the scores exist has null scores and gets 0 (stu1 and stu2 all 85, stu3 registered later)
+     */
     @Test
     public void calcStudentAvg1() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
@@ -325,7 +322,6 @@ case 5: student who registers after the scores exist has null scores and gets 0 
 
     @Test
     public void findLongestStudentName2() {
-        Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
         Department department = new Department("Math");
         Course course = new Course("Evil math", department);
 
@@ -371,9 +367,9 @@ case 5: student who registers after the scores exist has null scores and gets 0 
     public void findLongestAssignmentName1() {
         Department department = new Department("Math");
         Course course = new Course("Evil math", department);
-        course.addAssignment("quiz", 0.3);
-        course.addAssignment("midterm exam", 0.3);
-        course.addAssignment("final project report", 0.4);
+        course.addAssignment("quiz", 30);
+        course.addAssignment("midterm exam", 30);
+        course.addAssignment("final project report", 40);
         int expResult = 20;
         int result = course.findLongestAssignmentName();
         Assert.assertEquals(expResult, result);
@@ -393,9 +389,9 @@ case 5: student who registers after the scores exist has null scores and gets 0 
     public void findLongestAssignmentName3() {
         Department department = new Department("Math");
         Course course = new Course("Evil math", department);
-        course.addAssignment("quiz1", 0.3);
-        course.addAssignment("quiz2", 0.3);
-        course.addAssignment("quiz3", 0.4);
+        course.addAssignment("quiz1", 30);
+        course.addAssignment("quiz2", 30);
+        course.addAssignment("quiz3", 40);
         int expResult = 11;
         int result = course.findLongestAssignmentName();
         Assert.assertEquals(expResult, result);
@@ -405,7 +401,7 @@ case 5: student who registers after the scores exist has null scores and gets 0 
     public void findLongestAssignmentName4() {
         Department department = new Department("Math");
         Course course = new Course("Evil math", department);
-        course.addAssignment("midterm exam", 0.3);
+        course.addAssignment("midterm exam", 30);
         int expResult = 12;
         int result = course.findLongestAssignmentName();
         Assert.assertEquals(expResult, result);
@@ -454,7 +450,7 @@ case 5: student who registers after the scores exist has null scores and gets 0 
         Student student = new Student("mia chen", Student.Gender.FEMALE, address, department);
         Course course = new Course("Evil math", department);
         student.registerCourse(course);
-        course.addAssignment("quiz", 1.0);
+        course.addAssignment("quiz", 100);
         String expResult = "Course{" +
                 "courseName='" + "Evil Math" + '\'' +
                 ", credits=" + "0.0" +
@@ -480,13 +476,13 @@ case 5: student who registers after the scores exist has null scores and gets 0 
     }
 
     /*
-toString
-case 1: general case, one student and one assignment whose weight adds up to 100 ("Evil math", stu1, "quiz" 100)
-case 2: course with no students and no assignments, so both lists are empty and the weight is not valid ("Evil math")
-case 3: two students, listed in registration order ("Evil math", stu1, stu2)
-case 4: assignment weights that do not add up to 100 show weight valid as false ("Evil math", "quiz" 30, "exam" 30)
-case 5: credits set after creation appear in the output ("Evil math", credits 3.0)
- */
+    toString
+    case 1: general case, one student and one assignment whose weight adds up to 100 ("Evil math", stu1, "quiz" 100)
+    case 2: course with no students and no assignments, so both lists are empty and the weight is not valid ("Evil math")
+    case 3: two students, listed in registration order ("Evil math", stu1, stu2)
+    case 4: assignment weights that do not add up to 100 show weight valid as false ("Evil math", "quiz" 30, "exam" 30)
+    case 5: credits set after creation appear in the output ("Evil math", credits 3.0)
+     */
     @Test
     public void toString1() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
@@ -584,40 +580,99 @@ case 5: credits set after creation appear in the output ("Evil math", credits 3.
         Assert.assertEquals(expResult, result);
     }
 
-        /*
-        addAssignment
-        The returned boolean is always true, so each case also checks the assignments list.
-        An assignment is skipped only when it equals an existing one (same name, weight and scores), and a new assignment has no scores.
-        case 1: general case, new assignment is added and its name is title-cased ("test", 0.3)
-        case 2: same name and weight added a second time is not added again, and the list stays at 1 ("test", 0.3, added twice)
-        case 3: assignment added after a student registered is added to the list (stu1 registered, then "test", 0.3)
-        case 4: assignment added after generateScores is added after the "Final Score" assignment, so the list has 2 (stu1 registered, generateScores, then "test", 0.3)
-        case 5: third assignment added after two others brings the list to 3 (stu1 registered, "test", "test2", then "test3")
-        case 6: multi-word lowercase name is converted to title case ("midterm exam", 0.3)
-        case 7: same name with a different weight is added, so the list has 2 ("test", 0.3, then "test", 0.4)
-        case 8: same name and weight is added again once the first holds a score, so the list has 2 ("test", 0.3, stu1 registered, then "test", 0.3)
-         */
-
+    /*
+    addAssignment
+    The returned boolean is always true, so each case also checks the assignments list.
+    case 1: general case, new assignment is added and its name is title-cased ("test", 30)
+    case 2: same name and weight added a second time is added again, so the list has 2 ("test", 30, added twice)
+    case 3: assignment added after a student registered is added to the list (stu1 registered, then "test", 30)
+    case 4: assignment added after generateScores is added after the "Final Score" assignment, so the list has 2 (stu1 registered, generateScores, then "test", 30)
+    case 5: third assignment added after two others brings the list to 3 (stu1 registered, "test", "test2", then "test3")
+    case 6: multi-word lowercase name is converted to title case ("midterm exam", 30)
+    case 7: same name and weight added again after a student registered is also added, so the list has 2 ("test", 30, stu1 registered, then "test", 30)
+     */
     @Test
-    public void addAssignment7() {
+    public void addAssignment1() {
         Department department = new Department("Math");
         Course course = new Course("Evil math", department);
-        course.addAssignment("test", 0.3);
-        course.addAssignment("test", 0.4);
+        course.addAssignment("test", 30);
+        String result = course.getAssignments().getFirst().getAssignmentName();
+        String expResult = "Test";
+        Assert.assertEquals(expResult, result);
+    }
+
+    @Test
+    public void addAssignment2() {
+        Department department = new Department("Math");
+        Course course = new Course("Evil math", department);
+        course.addAssignment("test", 30);
+        course.addAssignment("test", 30);
         int result = course.getAssignments().size();
         int expResult = 2;
         Assert.assertEquals(expResult, result);
     }
 
     @Test
-    public void addAssignment8() {
+    public void addAssignment3() {
         Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
         Department department = new Department("Math");
         Student student = new Student("mia chen", Student.Gender.FEMALE, address, department);
         Course course = new Course("Evil math", department);
-        course.addAssignment("test", 0.3);
         student.registerCourse(course);
-        course.addAssignment("test", 0.3);
+        course.addAssignment("test", 30);
+        int result = course.getAssignments().size();
+        int expResult = 1;
+        Assert.assertEquals(expResult, result);
+    }
+
+    @Test
+    public void addAssignment4() {
+        Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
+        Department department = new Department("Math");
+        Student student = new Student("mia chen", Student.Gender.FEMALE, address, department);
+        Course course = new Course("Evil math", department);
+        student.registerCourse(course);
+        course.generateScores();
+        course.addAssignment("test", 30);
+        int result = course.getAssignments().size();
+        int expResult = 2;
+        Assert.assertEquals(expResult, result);
+    }
+
+    @Test
+    public void addAssignment5() {
+        Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
+        Department department = new Department("Math");
+        Student student = new Student("mia chen", Student.Gender.FEMALE, address, department);
+        Course course = new Course("Evil math", department);
+        student.registerCourse(course);
+        course.addAssignment("test", 30);
+        course.addAssignment("test2", 30);
+        course.addAssignment("test3", 40);
+        int result = course.getAssignments().size();
+        int expResult = 3;
+        Assert.assertEquals(expResult, result);
+    }
+
+    @Test
+    public void addAssignment6() {
+        Department department = new Department("Math");
+        Course course = new Course("Evil math", department);
+        course.addAssignment("midterm exam", 30);
+        String result = course.getAssignments().getFirst().getAssignmentName();
+        String expResult = "Midterm Exam";
+        Assert.assertEquals(expResult, result);
+    }
+
+    @Test
+    public void addAssignment7() {
+        Address address = new Address(10, "street", "Montreal", Address.Province.QC, "1a1a1a");
+        Department department = new Department("Math");
+        Student student = new Student("mia chen", Student.Gender.FEMALE, address, department);
+        Course course = new Course("Evil math", department);
+        course.addAssignment("test", 30);
+        student.registerCourse(course);
+        course.addAssignment("test", 30);
         int result = course.getAssignments().size();
         int expResult = 2;
         Assert.assertEquals(expResult, result);

@@ -1,6 +1,5 @@
 package org.example;
 
-import junit.framework.TestCase;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -27,7 +26,7 @@ public class AssignmentTest {
         student.registerCourse(course);
         student2.registerCourse(course);
         student3.registerCourse(course);
-        course.addAssignment("test", 1.0);
+        course.addAssignment("test", 100);
         Assignment assignment = course.getAssignments().getFirst();
         course.generateScores();
         ArrayList<Integer> scores = course.getAssignments().getFirst().getScores();
@@ -49,7 +48,7 @@ public class AssignmentTest {
 
         student.registerCourse(course);
         student2.registerCourse(course);
-        course.addAssignment("test", 1.0);
+        course.addAssignment("test", 100);
         Assignment assignment = course.getAssignments().getFirst();
         course.generateScores();
         ArrayList<Integer> scores = course.getAssignments().getFirst().getScores();
@@ -66,14 +65,15 @@ public class AssignmentTest {
         Department department = new Department("Math");
         Student student = new Student("bingus dingus", Student.Gender.MALE, address, department);
         Course course = new Course("Evil math", department);
-        course.addAssignment("test", 1.0);
+        course.addAssignment("test", 100);
+        Assignment assignment = course.getAssignments().getFirst();
         student.registerCourse(course);
 
         course.generateScores();
-        ArrayList<Integer> scores = course.getAssignments().getFirst().getScores();
+        ArrayList<Integer> scores = assignment.getScores();
         scores.set(0, 75);
         double expResult = 75;
-        double result = scores.getFirst();
+        double result = assignment.calcAssignmentAvg();
         Assert.assertEquals(expResult, result, 0);
     }
 
@@ -89,7 +89,7 @@ public class AssignmentTest {
         student.registerCourse(course);
         student2.registerCourse(course);
         student3.registerCourse(course);
-        course.addAssignment("test", 1.0);
+        course.addAssignment("test", 100);
         Assignment assignment = course.getAssignments().getFirst();
         course.generateScores();
         ArrayList<Integer> scores = course.getAssignments().getFirst().getScores();
@@ -106,7 +106,7 @@ public class AssignmentTest {
         Department department = new Department("Math");
         Course course = new Course("Evil math", department);
 
-        course.addAssignment("test", 1.0);
+        course.addAssignment("test", 100);
         Assignment assignment = course.getAssignments().getFirst();
 
         double expResult = Double.NaN;
@@ -116,16 +116,16 @@ public class AssignmentTest {
 
     /*
     toString
-    case 1: general case, assignment with a name and a weight ("assignment", 0.3)
-    case 2: empty name is replaced by "[Null]" ("", 0.3)
+    case 1: general case, assignment with a name and a weight ("assignment", 30)
+    case 2: empty name is replaced by "[Null]" ("", 30)
      */
     @Test
     public void toString1() {
-        Assignment assignment = new Assignment("assignment", 0.3);
+        Assignment assignment = new Assignment("assignment", 30);
         String expResult = "Assignment{" +
                 "assignmentId='" + assignment.getAssignmentId() + '\'' +
                 ", assignmentName='" + "assignment" + '\'' +
-                ", weight=" + "0.3" +
+                ", weight=" + "30.0" +
                 '}';
         String result = assignment.toString();
         Assert.assertEquals(expResult, result);
@@ -133,14 +133,13 @@ public class AssignmentTest {
 
     @Test
     public void toString2() {
-        Assignment assignment = new Assignment("", 0.3);
+        Assignment assignment = new Assignment("", 30);
         String expResult = "Assignment{" +
                 "assignmentId='" + assignment.getAssignmentId() + '\'' +
                 ", assignmentName='" + "[Null]" + '\'' +
-                ", weight=" + "0.3" +
+                ", weight=" + "30.0" +
                 '}';
         String result = assignment.toString();
         Assert.assertEquals(expResult, result);
     }
-
 }
