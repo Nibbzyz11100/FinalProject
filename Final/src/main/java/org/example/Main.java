@@ -16,7 +16,11 @@ public class Main {
 
         Course course = new Course("Intro to Farting", department);
         Course course2 = new Course("Farting class intro", department);
+        Course course3 = new Course("null", department);
+        course.addAssignment("poop",1);
         course.registerStudent(student);
+
+        course3.displayScores();
         course.registerStudent(student2);
         course.registerStudent(student3);
         student3.dropCourse(course);
@@ -25,6 +29,8 @@ public class Main {
         course.addAssignment("fart quiz 3/4", 0.2);
         course.addAssignment("fart exam 1", 0.3);
         course.addAssignment("fart exam 2", 0.3);
+        course.generateScores();
+        course.generateScores();
         course.generateScores();
         course.displayScores();
 
