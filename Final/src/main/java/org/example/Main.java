@@ -21,6 +21,8 @@ public class Main {
         Course course = new Course("Intro to Farting", department);
         Course course2 = new Course("Farting class intro", department);
         Course course3 = new Course("null", department);
+        student.dropCourse(course);
+        student.setStudentName("bongus dongus");
         course.generateScores();
         course.displayScores();
         // ---- course: assignments and students registered in a mixed order ----
@@ -31,25 +33,25 @@ public class Main {
 
         // course3 has no assignments, so displayScores prints nothing
         course3.displayScores();
-        course.registerStudent(student2);
 
         // student3 was never registered in course, so this returns false and changes nothing
-        student3.dropCourse(course);
+        student2.dropCourse(course);
 
         // Five more assignments are added now that two students are registered, so their score lists start empty
         course.addAssignment("fart quiz 1", 10);
+
         course.addAssignment("fart quiz 2", 10);
         course.addAssignment("fart quiz 3/4", 20);
         course.addAssignment("fart exam 1", 30);
         course.addAssignment("fart exam 2", 30);
-
+        course.registerStudent(student2);
         // Gives both students a random score on each of the five new assignments, leaves Poop as null,
         // and adds a "Final Score" assignment holding each student's weighted average (null counts as 0)
-        course.generateScores();
+        course.displayScores();
 
         // student3 registers after the scores exist, so student3 gets a null in every assignment, including Final Score
         course.registerStudent(student3);
-
+        course.generateScores();
         // Prints the table: student3's row and the Poop column show null, and the Average row skips Final Score
         course.displayScores();
 

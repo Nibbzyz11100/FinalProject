@@ -197,8 +197,14 @@ public class Course {
                         } else {
                             columnWidth = findLongestAssignmentName();
                         }
-                        String scoreFormat = "%" + (columnWidth) + "s ";
-                        System.out.printf(scoreFormat, assignment.getScores().get(studentIndex));
+                        if (assignment.getScores().size() <= studentIndex) {
+                            String scoreFormat = "%" + (columnWidth) + "s ";
+                            System.out.printf(scoreFormat, "TBD");
+                        }
+                        else {
+                            String scoreFormat = "%" + (columnWidth) + "s ";
+                            System.out.printf(scoreFormat, assignment.getScores().get(studentIndex));
+                        }
                     }
 
 
