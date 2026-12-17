@@ -3,11 +3,9 @@ package org.example;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.ToString;
 import util.Util;
 
 import java.util.ArrayList;
-import java.util.Objects;
 
 @Getter
 @EqualsAndHashCode
@@ -27,7 +25,7 @@ public class Student {
     private ArrayList<Course> registeredCourses;
 
     /**
-     * Registers this student in a course and adds a null placeholder score to each of its assignments.
+     * Registers this student in a course as its first student and adds a null placeholder score to each of its assignments.
      *
      * @param course the course to register in
      * @return true if the registration succeeded, false if already registered
@@ -38,7 +36,7 @@ public class Student {
             course.getRegisteredStudents().addFirst(this);
 
             for (Assignment assignment : course.getAssignments()) {
-                assignment.getScores().add(null);
+                assignment.getScores().addFirst(null);
             }
             return true;
         } else {

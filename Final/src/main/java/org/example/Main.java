@@ -22,28 +22,31 @@ public class Main {
         course.addAssignment("fart exam 1", 30);
         course.addAssignment("fart exam 2", 30);
 
-        System.out.println("\nNO SCORES HAVE BEEN GENERATED");
+        System.out.println("\n[NO SCORES HAVE BEEN GENERATED]");
         course.displayScores();
 
-        System.out.println("\nSTUDENT 3 REGISTERED ");
+        System.out.println("\n[STUDENT 3 REGISTERED]");
         course.registerStudent(student3);
         course.displayScores();
 
-        System.out.println("\nSCORES HAVE BEEN GENERATED");
+        System.out.println("\n[SCORES HAVE BEEN GENERATED]");
         course.generateScores();
         course.displayScores();
 
-        System.out.println("\nEXTRA ASSIGNMENT HAVE BEEN GENERATED");
+        System.out.println("\n[EXTRA ASSIGNMENT HAS BEEN ADDED]");
         course.addAssignment("BONUS exam", 50);
         course.displayScores();
 
-        System.out.println("\nEXTRA ASSIGNMENT HAVE BEEN graded");
+        System.out.println("\n[EXTRA ASSIGNMENT HAS BEEN GRADED]");
         course.generateScores();
         course.displayScores();
 
-        System.out.println("\nStudent dropped");
+        System.out.println("\n[STUDENT DROPPED]");
         student.dropCourse(course);
         course.displayScores();
 
+        System.out.println("\n[STUDENT REREGISTERED]");
+        course.registerStudent(student);
+        course.displayScores();
     }
 }
