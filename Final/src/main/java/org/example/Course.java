@@ -33,9 +33,9 @@ public class Course {
     }
 
     /**
-     * Checks whether the weights of all assignments add up to 1.00 (within a tolerance of 0.0001).
+     * Checks whether the weights of all assignments add up to 100 (within a small tolerance).
      *
-     * @return true if the weights sum to 1.00, false otherwise (including when the list is null)
+     * @return true if the weights sum to 100, false otherwise (including when the list is null)
      */
     boolean isAssignmentWeightValid() {
         if (assignments != null) {
@@ -50,7 +50,7 @@ public class Course {
     }
 
     /**
-     * Registers a student in this course, which also adds a null placeholder score to each assignment, if not already registered.
+     * Registers a student in this course as its first student, which also adds a null placeholder score to each assignment, if not already registered.
      *
      * @param student the student to register
      * @return true if the student was registered, false if already registered
@@ -65,9 +65,9 @@ public class Course {
     }
 
     /**
-     * Calculates the weighted average score of every registered student, in the same order as the student list.
+     * Calculates the weighted average score of every registered student, counting null scores as 0 and rounding down.
      *
-     * @return an array holding one weighted average per student
+     * @return an array holding one weighted average per student, in the same order as the student list
      */
     public int[] calcStudentsAverage() {
         int[] averages = new int[registeredStudents.size()];
@@ -89,7 +89,7 @@ public class Course {
     }
 
     /**
-     * Generates one random score for each student in each assignment and adds a "Final Score" assignment with each student's weighted average.
+     * Generates a random score for each student without a score slot in each assignment, keeps existing scores and null placeholders, and adds a "Final Score" assignment with each student's weighted average, replacing the previous one.
      */
     public void generateScores() {
         if (registeredStudents.isEmpty() || assignments.isEmpty()) {
@@ -135,11 +135,11 @@ public class Course {
     }
 
     /**
-     * Adds an assignment to this course unless an equal assignment is already in the list.
+     * Adds a new assignment to this course, before the "Final Score" assignment if there is one, and a new "Final Score" assignment replaces the old one.
      *
      * @param assignmentName the name of the assignment to add
      * @param weight the weight of the assignment to add
-     * @return always true, even when an equal assignment already exists and nothing is added
+     * @return always true
      */
     public boolean addAssignment(String assignmentName, double weight) {
         Assignment assignment = new Assignment(Util.toTitleCase(assignmentName), weight);

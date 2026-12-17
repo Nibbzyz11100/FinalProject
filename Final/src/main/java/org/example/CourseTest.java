@@ -172,7 +172,7 @@ public class CourseTest {
     case 2: every score is 91 and the average stays 91 (3 students, weights 30, 30, 40)
     case 3: two students, averages come back in student list order, which has the newest registered student first (list index 0 all 100, list index 1 all 50, weights 50, 50)
     case 4: course with no students gives an empty array ([])
-    case 5: a third student registers after the scores exist and gets a null score, so the averages are 85, 85 and 0 in student list order (stu1 and stu2 all 85, stu3 registered later)
+    case 5: a third student registers after the scores exist, so a null is added at the end of each score list and the last student in the list (stu1) gets 0 (stu1 and stu2 all 85, stu3 registered later)
      */
     @Test
     public void calcStudentAvg1() {

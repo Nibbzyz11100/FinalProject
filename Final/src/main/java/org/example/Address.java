@@ -5,7 +5,6 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
-
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -30,12 +29,11 @@ public class Address {
     public static boolean isPostalCodeValid(String postalCode) {
         if (postalCode.length() != 6) {
             return false;
-        };
+        }
 
         String letters = "qwertyuiopasdfghjklzxcvbnm";
         String digits = "1234567890";
 
-        boolean hasValidFormat = true;
         for (int i = 0; i < 6; i++) {
             if (i % 2 == 0) {
                 if (!letters.contains(postalCode.toLowerCase().substring(i, i + 1))) {
@@ -48,7 +46,7 @@ public class Address {
             }
         }
 
-        return (hasValidFormat);
+        return true;
     }
 
     public Address(int streetNo, String street, String city, Province province, String postalCode) {
